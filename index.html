@@ -211,8 +211,18 @@ h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
   <h3 data-t="joinChal">Got a code from a friend?</h3>
   <button class="btn" id="bCode"><span data-t="enterCode">Join a friend's challenge</span><small data-t="enterCodeS">enter their code</small></button>
   <div id="unf" hidden></div>
-  <div class="grpSoon"><b data-t="grpT">👥 Groups</b><small data-t="grpD">Coming soon: play with your group and see who is 1st, 2nd and 3rd.</small></div>
+  <h3 data-t="grpH">Play with your group</h3>
+  <button class="btn" id="bGrp"><span data-t="grpT">👥 Groups</span><small data-t="grpS">see who is 1st this week</small></button>
  </div>
+</section>
+
+<section id="grpS" class="scr">
+ <div class="top"><button class="ib" id="gsBack" aria-label="Back">‹</button><h2 data-t="grpTitle">Groups</h2></div>
+ <div class="cs" id="gList"></div>
+</section>
+<section id="grpV" class="scr">
+ <div class="top"><button class="ib" id="gvBack" aria-label="Back">‹</button><h2 id="gvName"></h2><button class="ib" id="gvRef" aria-label="Refresh">↻</button></div>
+ <div class="cs" id="gBoard"></div>
 </section>
 
 <section id="arch" class="scr">
@@ -488,6 +498,24 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
 .ok2.bad{color:var(--bad)}
 .ok2{color:var(--good);font-size:14px;margin:0;font-weight:700}
 .row2{display:flex;gap:8px}.row2 .btn{flex:1}
+.gcard{width:100%;display:flex;align-items:center;gap:12px;background:var(--panel);border-radius:16px;padding:12px 14px;text-align:start;min-height:62px}
+.gcard .gi{width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--acc) 22%,transparent);display:grid;place-items:center;font-size:22px;flex:none}
+.gcard .tx{flex:1;min-width:0}.gcard .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gcard .tx small{color:var(--mute);font-size:14px}
+.gcard .rk{font-weight:800;color:var(--acc);white-space:nowrap}
+.gmsg{color:var(--mute);font-size:14px;text-align:center;padding:14px 6px;line-height:1.4}
+.gcode{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:16px;padding:10px 12px}
+.gcode .tx{flex:1}.gcode small{display:block;color:var(--mute);font-size:13px;font-weight:700}.gcode b{font-size:20px;letter-spacing:3px}
+.gtabs{display:grid;grid-template-columns:1fr 1fr;background:var(--panel);border-radius:14px;padding:4px;gap:4px}
+.gtabs button{min-height:40px;border-radius:10px;font-weight:800;color:var(--mute)}.gtabs button[aria-selected=true]{background:var(--acc);color:#2a1300}
+.lb{display:grid;gap:6px}
+.lbr{display:flex;align-items:center;gap:10px;background:var(--panel);border-radius:14px;padding:8px 12px;min-height:54px}
+.lbr.me{box-shadow:inset 0 0 0 2.5px var(--acc)}
+.lbr .pos{width:34px;flex:none;text-align:center;font-weight:800;font-size:18px;color:var(--mute)}.lbr .pos.md{font-size:26px}
+.lbr .tx{flex:1;min-width:0}.lbr .tx b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.lbr .tx small{color:var(--mute);font-size:13px}
+.lbr .pt{font-weight:800;white-space:nowrap;text-align:end}.lbr .pt small{display:block;color:var(--mute);font-size:11px;font-weight:700}
+.lbr .rm{width:30px;height:30px;border-radius:10px;color:var(--mute);font-size:16px;flex:none}
+.gfoot{color:var(--mute);font-size:13px;text-align:center}
+.cs>.btn.soft-bad{color:var(--bad);justify-content:center}
 .tb{display:grid;gap:3px;width:176px;height:176px;margin:2px auto;background:#fff;border-radius:16px;padding:5px}
 .dots{display:flex;gap:6px;justify-content:center}.dots i{width:8px;height:8px;border-radius:50%;background:color-mix(in srgb,var(--ink) 20%,transparent)}.dots i.on{background:var(--acc);width:20px;border-radius:4px}
 .tl{text-align:start;margin:0;padding-inline-start:20px;display:grid;gap:6px;font-size:15px;line-height:1.35}
@@ -528,6 +556,14 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
  <textarea class="fld" id="codeIn" rows="3" autocomplete="off" autocapitalize="off" spellcheck="false"></textarea>
  <p class="err" id="codeErr" hidden></p>
  <div class="row2"><button class="btn" id="codeNo" data-t="no">Cancel</button><button class="btn main" id="codeGo" data-t="codePlay">Play</button></div>
+</div></div>
+<div class="ov" id="gDlg"><div class="card">
+ <h2 style="font-size:26px" id="gdT"></h2>
+ <p id="gdD"></p>
+ <input class="fld" id="gdIn" autocomplete="off" spellcheck="false">
+ <input class="fld" id="gdNick" maxlength="16" autocomplete="nickname" hidden>
+ <p class="err" id="gdErr" hidden></p>
+ <div class="row2"><button class="btn" id="gdNo" data-t="no">Cancel</button><button class="btn main" id="gdGo"></button></div>
 </div></div>
 <div class="ov" id="shareDlg"><div class="card">
  <h2 style="font-size:26px" id="shTitle" data-t="challenge">Challenge a friend</h2>
@@ -615,7 +651,7 @@ const lvTarget=lv=>lv<=5||newSize(lv)?1:WAVE[(lv-1)%10];
 const LIVES=3;
 
 /* ---------- text ---------- */
-const TX={en:{title:'Zoolu',tag:'One {p} in every color, row and column. {P} never touch, not even diagonally.',cont:'Continue',daily:'Daily puzzle',levels:'All levels',quick:'Quick play',pick:'pick a size',sound:'Sound',autox:'Auto X',autoTip:'Automatically marks the row, column, color area and touching cells around each animal you place.',undo:'Undo',clear:'Clear',hint:'Hint',hintT:'Hint',hNo:'No thanks',hYes:'Apply step',whyB:'💡 Why here?',place:'Place the {p}',gotit:'Got it',whyT:'Why the {p} goes there',more:'…after {n} earlier steps:',time:'Time',best:'Best',home:'Home',level:'Level {n}',dailyT:'Daily',quickT:'Challenge {n}×{n}',chalBtn:'Challenge a friend',placeBtn:'{C}',newSize:'New size unlocked: {n}×{n}! 🎉',giftT:'🎁 A free {p} to get you started!',chDone:'Chapter {c} complete!',chWarm:'Warm-up · {p}/5',chBoss:'Chapter {c} · 🏆 Boss',acct:'Account',sgnT:'Keep your progress on every phone',sgnD:'Sign in to get your levels back on any iPhone, Android or the web.',sgnApple:'Continue with Apple',sgnGoogle:'Continue with Google',sgnAs:'Signed in',sgnVia:'with {p}',sgnOut:'Sign out',sgnOutQ:'Sign out? Your progress stays saved in your account.',sgnOk:'Signed in. Your progress is saved to your account.',sgnBad:'Sign-in didn’t finish. Please try again.',sgnAsk:'Save your progress so you never lose it, even on a new phone?',sgnAskB:'Sign in',acctId:'Player ID',acctOn:'Guest player · progress saved online',acctOff:'Saved on this device · connects when online',delAcc:'Delete my account',delAccD:'Removes your account and all progress, here and online.',delAccQ:'Delete your account and all your progress? This can’t be undone.',delBtn:'Delete',delDone:'Account deleted',delFail:'Couldn’t reach the server. Try again when online.',bossB:'🏆 Boss',chPos:'Chapter {c} · {p}/10',freeLife:'❤️ +1 life (free today)',retryKeep:'Try again, keep my {q}',nickPh:'Type your name',nickAsk:'Your name (friends will see it)',stkDay:'day',stkDays:'days',stkStart:'Play a level or the daily to start a streak',stkKeep:'Play a level or the daily today to keep your streak',stkDone:'Streak safe for today',stkBonus:'+{n}% streak bonus',delT:'Delete this challenge?',delD:'Your progress on this board will be lost.',delGo:'Delete',chalBtnS:'pick a size · share',newChal:'New challenge',newChalD:'Pick a size, play, and share the same board with friends.',joinChal:'Got a code from a friend?',grpT:'👥 Groups',grpD:'Coming soon: play with your group and see who is 1st, 2nd and 3rd.',next:'Next level',again:'New puzzle',solved:'Solved today',streak:'{n}-day streak',page:'{a}–{b}',done:'{n} solved',how:'Tap to mark a spot, tap again to clear it. Double-tap to place a {p}. Drag to mark or clear many.',prep:'Preparing puzzle…',prepN:'Building a {n}×{n} puzzle',prepS:'Getting your puzzle ready…',lang:'العربية',ok:'Back home',inprog:'Level {n} · in progress',resume:'Resume {n}×{n}',playWith:'Play with',markWith:'Mark with',mAnimal:'Animal mark',mX:'Classic X',
+const TX={en:{title:'Zoolu',tag:'One {p} in every color, row and column. {P} never touch, not even diagonally.',cont:'Continue',daily:'Daily puzzle',levels:'All levels',quick:'Quick play',pick:'pick a size',sound:'Sound',autox:'Auto X',autoTip:'Automatically marks the row, column, color area and touching cells around each animal you place.',undo:'Undo',clear:'Clear',hint:'Hint',hintT:'Hint',hNo:'No thanks',hYes:'Apply step',whyB:'💡 Why here?',place:'Place the {p}',gotit:'Got it',whyT:'Why the {p} goes there',more:'…after {n} earlier steps:',time:'Time',best:'Best',home:'Home',level:'Level {n}',dailyT:'Daily',quickT:'Challenge {n}×{n}',chalBtn:'Challenge a friend',placeBtn:'{C}',newSize:'New size unlocked: {n}×{n}! 🎉',giftT:'🎁 A free {p} to get you started!',chDone:'Chapter {c} complete!',chWarm:'Warm-up · {p}/5',chBoss:'Chapter {c} · 🏆 Boss',grpH:'Play with your group',grpS:'see who is 1st this week',grpTitle:'Groups',gNew:'Create a group',gNewS:'name it, then invite friends',gJoin:'Join a group',gJoinS:'enter the code you got',gNone:'You are not in a group yet. Create one and invite friends, or join with a code.',gMem:'{n} members',gMem1:'1 member',gRank:'you are #{n} this week',gOff:'Groups need the internet. Check your connection and try again.',gLoad:'Loading…',gCreateT:'Create a group',gCreateD:'Pick a name your friends will recognise.',gNamePh:'Group name',gCreateGo:'Create',gJoinT:'Join a group',gJoinD:'Type the 6-letter code from your friend.',gCodePh:'Code, e.g. K7Q2HM',gJoinGo:'Join',gNickPh:'Your name (the group sees it)',gNeedName:'Type your name first.',gNeedGName:'Type a group name.',gBadCode:'No group with this code. Check it and try again.',gFull:'This group is full (50 players).',gTooMany:'You can be in up to 10 groups.',gErr:'Something went wrong. Try again.',gCode:'Group code',gInvite:'Invite',gWeek:'This week',gAll:'All time',gReset:'Week started Saturday {d}. Points reset every Saturday.',gAllD:'Total score since each player started.',gYou:'you',gLvl:'Level {n}',gPts:'pts',gLast:'🏆 last week',gLeave:'Leave group',gLeaveQ:'Leave “{g}”? You can join again with the code.',gRm:'Remove {n} from the group?',gRmGo:'Remove',gInvMsg:'Join my Zoolu group “{g}” and let’s see who is 1st this week! 🐾\nCode: {c}\n{U}',gJoined:'You joined “{g}”',gMade:'Group created. Invite your friends!',gCopied:'Invite copied',gPlayer:'Player {x}',gOwner:'owner',gHint:'Win levels and daily puzzles to earn points.',acct:'Account',sgnT:'Keep your progress on every phone',sgnD:'Sign in to get your levels back on any iPhone, Android or the web.',sgnApple:'Continue with Apple',sgnGoogle:'Continue with Google',sgnAs:'Signed in',sgnVia:'with {p}',sgnOut:'Sign out',sgnOutQ:'Sign out? Your progress stays saved in your account.',sgnOk:'Signed in. Your progress is saved to your account.',sgnBad:'Sign-in didn’t finish. Please try again.',sgnAsk:'Save your progress so you never lose it, even on a new phone?',sgnAskB:'Sign in',acctId:'Player ID',acctOn:'Guest player · progress saved online',acctOff:'Saved on this device · connects when online',delAcc:'Delete my account',delAccD:'Removes your account and all progress, here and online.',delAccQ:'Delete your account and all your progress? This can’t be undone.',delBtn:'Delete',delDone:'Account deleted',delFail:'Couldn’t reach the server. Try again when online.',bossB:'🏆 Boss',chPos:'Chapter {c} · {p}/10',freeLife:'❤️ +1 life (free today)',retryKeep:'Try again, keep my {q}',nickPh:'Type your name',nickAsk:'Your name (friends will see it)',stkDay:'day',stkDays:'days',stkStart:'Play a level or the daily to start a streak',stkKeep:'Play a level or the daily today to keep your streak',stkDone:'Streak safe for today',stkBonus:'+{n}% streak bonus',delT:'Delete this challenge?',delD:'Your progress on this board will be lost.',delGo:'Delete',chalBtnS:'pick a size · share',newChal:'New challenge',newChalD:'Pick a size, play, and share the same board with friends.',joinChal:'Got a code from a friend?',grpT:'👥 Groups',grpD:'Coming soon: play with your group and see who is 1st, 2nd and 3rd.',next:'Next level',again:'New puzzle',solved:'Solved today',streak:'{n}-day streak',page:'{a}–{b}',done:'{n} solved',how:'Tap to mark a spot, tap again to clear it. Double-tap to place a {p}. Drag to mark or clear many.',prep:'Preparing puzzle…',prepN:'Building a {n}×{n} puzzle',prepS:'Getting your puzzle ready…',lang:'العربية',ok:'Back home',inprog:'Level {n} · in progress',resume:'Resume {n}×{n}',playWith:'Play with',markWith:'Mark with',mAnimal:'Animal mark',mX:'Classic X',
  easy:'Easy',medium:'Medium',hard:'Hard',expert:'Expert',
  great:'Great find!',good:'Good move!',roll:'On a roll!',unstop:'Unstoppable!',speedy:'Speedy!',miss:'Not there! −1 life',outT:'Out of lives',outD:'Keep going with an extra life, or try again: your {q} stay, only the marks are cleared.',retry:'Try again',
  won_cat:'Purrfect!',won_dog:'Pawsome!',won_bunny:'Hoppy days!',won_duck:'Quackin’ great!',
@@ -642,7 +678,7 @@ const TX={en:{title:'Zoolu',tag:'One {p} in every color, row and column. {P} nev
  t3T:'They never touch',t3D:'No two {q} sit side by side, not even diagonally. The marked cells around this {p} are off limits.',
  t4T:'Your moves',t4a:'Tap a cell to mark it as empty.',t4b:'Tap a mark again to clear it.',t4c:'Double-tap to place a {p}.',t4d:'Drag from an empty cell to mark many; drag from a mark to clear many.',t4e:'Tap an animal to pet it. Stuck? Hints show you why, not just where.',
  priv:['Zoolu saves your progress, settings and scores on your device and in your Zoolu account online, so they are not lost. Your account is created automatically as a guest: we store a random player ID, the name you choose, your level, score and game progress, and your device type (iPhone, Android or web). If you choose to sign in with Apple or Google, we also store the email address and name that service shares, only so you can get your progress back on another phone. We do not collect your contacts or location.','You can delete your account and all your progress at any time in Settings → Account → Delete my account.','The free version shows ads from Google AdMob. Where the law requires it, you are asked for consent first, and on iPhone you choose whether ads may track you. AdMob may use a device advertising identifier as described in Google’s privacy policy.','Purchases such as Remove ads are handled by Apple or Google. We never see your payment details.','A challenge code contains only the name you choose, the board you played and your result. It is shared only when you send it yourself.','The game is suitable for all ages and does not knowingly collect personal information from children.','Questions: use the support contact on the game’s store page.']},
-ar:{title:'زولو',tag:'ضع قطعة واحدة في كل لون وصف وعمود. لا تتلامس {P} أبدًا، ولا حتى قطريًا.',cont:'تابع',daily:'لغز اليوم',levels:'كل المستويات',quick:'لعب سريع',pick:'اختر الحجم',sound:'الصوت',autox:'X تلقائي',autoTip:'يضع علامة تلقائيًا على الصف والعمود والمنطقة الملونة والخانات الملاصقة حول كل حيوان تضعه.',undo:'تراجع',clear:'مسح',hint:'تلميح',hintT:'تلميح',hNo:'لا، شكرًا',hYes:'طبّق الخطوة',whyB:'💡 لماذا هنا؟',place:'ضع {p}',gotit:'فهمت',whyT:'لماذا هذا المكان',more:'…بعد {n} خطوات سابقة:',time:'الوقت',best:'الأفضل',home:'الرئيسية',level:'المستوى {n}',dailyT:'لغز اليوم',quickT:'تحدٍّ {n}×{n}',chalBtn:'تحدَّ صديقًا',placeBtn:'{p}',newSize:'حجم جديد: {n}×{n}! 🎉',giftT:'🎁 هدية للبداية: {p} في المكان الصحيح!',chDone:'اكتمل الفصل {c}!',chWarm:'تمهيد · {p}/5',chBoss:'الفصل {c} · 🏆 الزعيم',acct:'الحساب',sgnT:'احتفظ بتقدمك على كل هاتف',sgnD:'سجّل الدخول لتستعيد مستوياتك على أي آيفون أو أندرويد أو على الويب.',sgnApple:'المتابعة عبر Apple',sgnGoogle:'المتابعة عبر Google',sgnAs:'تم تسجيل الدخول',sgnVia:'عبر {p}',sgnOut:'تسجيل الخروج',sgnOutQ:'تسجيل الخروج؟ يبقى تقدمك محفوظًا في حسابك.',sgnOk:'تم تسجيل الدخول. تقدمك محفوظ في حسابك.',sgnBad:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.',sgnAsk:'هل تريد حفظ تقدمك حتى لا يضيع أبدًا، حتى على هاتف جديد؟',sgnAskB:'تسجيل الدخول',acctId:'رقم اللاعب',acctOn:'لاعب ضيف · التقدم محفوظ على الإنترنت',acctOff:'محفوظ على هذا الجهاز · يتصل عند توفر الإنترنت',delAcc:'حذف حسابي',delAccD:'يحذف حسابك وكل تقدمك هنا وعلى الإنترنت.',delAccQ:'حذف حسابك وكل تقدمك؟ لا يمكن التراجع عن ذلك.',delBtn:'حذف',delDone:'تم حذف الحساب',delFail:'تعذّر الاتصال بالخادم. حاول مجددًا عند توفر الإنترنت.',bossB:'🏆 الزعيم',chPos:'الفصل {c} · {p}/10',freeLife:'❤️ +1 محاولة (مجانًا اليوم)',retryKeep:'حاول مجددًا مع إبقاء {P}',nickPh:'اكتب اسمك',nickAsk:'اسمك (سيراه أصدقاؤك)',stkDay:'يوم',stkDays:'أيام',stkStart:'العب مستوى أو لغز اليوم لتبدأ سلسلة',stkKeep:'العب مستوى أو لغز اليوم لتحافظ على سلسلتك',stkDone:'سلسلتك آمنة اليوم',stkBonus:'+{n}% مكافأة السلسلة',delT:'حذف هذا التحدي؟',delD:'سيضيع تقدمك في هذه اللوحة.',delGo:'حذف',chalBtnS:'اختر الحجم · شارك',newChal:'تحدٍّ جديد',newChalD:'اختر الحجم والعب، وشارك نفس اللوحة مع أصدقائك.',joinChal:'وصلك كود من صديق؟',grpT:'👥 المجموعات',grpD:'قريبًا: العب مع مجموعتك وشاهد من الأول والثاني والثالث.',next:'المستوى التالي',again:'لغز جديد',solved:'تم حله اليوم',streak:'سلسلة {n} يوم',page:'{a}–{b}',done:'تم حل {n}',how:'انقر لوضع علامة، وانقر مرة أخرى لإزالتها. انقر مرتين بسرعة لوضع {p}. اسحب لوضع أو إزالة عدة علامات.',prep:'جارٍ تجهيز اللغز…',prepN:'نجهّز لغز {n}×{n}',prepS:'نجهّز لغزك…',lang:'English',ok:'الرئيسية',inprog:'المستوى {n} · قيد اللعب',resume:'استكمال {n}×{n}',playWith:'العب بـ',markWith:'علامة الاستبعاد',mAnimal:'علامة الحيوان',mX:'X كلاسيكية',
+ar:{title:'زولو',tag:'ضع قطعة واحدة في كل لون وصف وعمود. لا تتلامس {P} أبدًا، ولا حتى قطريًا.',cont:'تابع',daily:'لغز اليوم',levels:'كل المستويات',quick:'لعب سريع',pick:'اختر الحجم',sound:'الصوت',autox:'X تلقائي',autoTip:'يضع علامة تلقائيًا على الصف والعمود والمنطقة الملونة والخانات الملاصقة حول كل حيوان تضعه.',undo:'تراجع',clear:'مسح',hint:'تلميح',hintT:'تلميح',hNo:'لا، شكرًا',hYes:'طبّق الخطوة',whyB:'💡 لماذا هنا؟',place:'ضع {p}',gotit:'فهمت',whyT:'لماذا هذا المكان',more:'…بعد {n} خطوات سابقة:',time:'الوقت',best:'الأفضل',home:'الرئيسية',level:'المستوى {n}',dailyT:'لغز اليوم',quickT:'تحدٍّ {n}×{n}',chalBtn:'تحدَّ صديقًا',placeBtn:'{p}',newSize:'حجم جديد: {n}×{n}! 🎉',giftT:'🎁 هدية للبداية: {p} في المكان الصحيح!',chDone:'اكتمل الفصل {c}!',chWarm:'تمهيد · {p}/5',chBoss:'الفصل {c} · 🏆 الزعيم',grpH:'العب مع مجموعتك',grpS:'من الأول هذا الأسبوع؟',grpTitle:'المجموعات',gNew:'أنشئ مجموعة',gNewS:'سمّها ثم ادعُ أصدقاءك',gJoin:'انضم إلى مجموعة',gJoinS:'أدخل الكود الذي وصلك',gNone:'لست في أي مجموعة بعد. أنشئ مجموعة وادعُ أصدقاءك، أو انضم بكود.',gMem:'{n} أعضاء',gMem1:'عضو واحد',gRank:'ترتيبك #{n} هذا الأسبوع',gOff:'المجموعات تحتاج الإنترنت. تحقق من الاتصال وحاول مجددًا.',gLoad:'جارٍ التحميل…',gCreateT:'أنشئ مجموعة',gCreateD:'اختر اسمًا يعرفه أصدقاؤك.',gNamePh:'اسم المجموعة',gCreateGo:'إنشاء',gJoinT:'انضم إلى مجموعة',gJoinD:'اكتب الكود المكوّن من 6 خانات من صديقك.',gCodePh:'الكود، مثل K7Q2HM',gJoinGo:'انضمام',gNickPh:'اسمك (تراه المجموعة)',gNeedName:'اكتب اسمك أولًا.',gNeedGName:'اكتب اسم المجموعة.',gBadCode:'لا توجد مجموعة بهذا الكود. تحقق منه وحاول مجددًا.',gFull:'المجموعة ممتلئة (50 لاعبًا).',gTooMany:'يمكنك الانضمام إلى 10 مجموعات كحد أقصى.',gErr:'حدث خطأ. حاول مجددًا.',gCode:'كود المجموعة',gInvite:'دعوة',gWeek:'هذا الأسبوع',gAll:'كل الأوقات',gReset:'بدأ الأسبوع يوم السبت {d}. تبدأ النقاط من جديد كل سبت.',gAllD:'مجموع النقاط منذ بدأ كل لاعب.',gYou:'أنت',gLvl:'المستوى {n}',gPts:'نقطة',gLast:'🏆 الأسبوع الماضي',gLeave:'مغادرة المجموعة',gLeaveQ:'مغادرة «{g}»؟ يمكنك العودة بالكود.',gRm:'إزالة {n} من المجموعة؟',gRmGo:'إزالة',gInvMsg:'انضم إلى مجموعتي في زولو «{g}» ولنرَ من الأول هذا الأسبوع! 🐾\nالكود: {c}\n{U}',gJoined:'انضممت إلى «{g}»',gMade:'تم إنشاء المجموعة. ادعُ أصدقاءك!',gCopied:'تم نسخ الدعوة',gPlayer:'لاعب {x}',gOwner:'المنشئ',gHint:'اربح المستويات وألغاز اليوم لتجمع النقاط.',acct:'الحساب',sgnT:'احتفظ بتقدمك على كل هاتف',sgnD:'سجّل الدخول لتستعيد مستوياتك على أي آيفون أو أندرويد أو على الويب.',sgnApple:'المتابعة عبر Apple',sgnGoogle:'المتابعة عبر Google',sgnAs:'تم تسجيل الدخول',sgnVia:'عبر {p}',sgnOut:'تسجيل الخروج',sgnOutQ:'تسجيل الخروج؟ يبقى تقدمك محفوظًا في حسابك.',sgnOk:'تم تسجيل الدخول. تقدمك محفوظ في حسابك.',sgnBad:'لم يكتمل تسجيل الدخول. حاول مرة أخرى.',sgnAsk:'هل تريد حفظ تقدمك حتى لا يضيع أبدًا، حتى على هاتف جديد؟',sgnAskB:'تسجيل الدخول',acctId:'رقم اللاعب',acctOn:'لاعب ضيف · التقدم محفوظ على الإنترنت',acctOff:'محفوظ على هذا الجهاز · يتصل عند توفر الإنترنت',delAcc:'حذف حسابي',delAccD:'يحذف حسابك وكل تقدمك هنا وعلى الإنترنت.',delAccQ:'حذف حسابك وكل تقدمك؟ لا يمكن التراجع عن ذلك.',delBtn:'حذف',delDone:'تم حذف الحساب',delFail:'تعذّر الاتصال بالخادم. حاول مجددًا عند توفر الإنترنت.',bossB:'🏆 الزعيم',chPos:'الفصل {c} · {p}/10',freeLife:'❤️ +1 محاولة (مجانًا اليوم)',retryKeep:'حاول مجددًا مع إبقاء {P}',nickPh:'اكتب اسمك',nickAsk:'اسمك (سيراه أصدقاؤك)',stkDay:'يوم',stkDays:'أيام',stkStart:'العب مستوى أو لغز اليوم لتبدأ سلسلة',stkKeep:'العب مستوى أو لغز اليوم لتحافظ على سلسلتك',stkDone:'سلسلتك آمنة اليوم',stkBonus:'+{n}% مكافأة السلسلة',delT:'حذف هذا التحدي؟',delD:'سيضيع تقدمك في هذه اللوحة.',delGo:'حذف',chalBtnS:'اختر الحجم · شارك',newChal:'تحدٍّ جديد',newChalD:'اختر الحجم والعب، وشارك نفس اللوحة مع أصدقائك.',joinChal:'وصلك كود من صديق؟',grpT:'👥 المجموعات',grpD:'قريبًا: العب مع مجموعتك وشاهد من الأول والثاني والثالث.',next:'المستوى التالي',again:'لغز جديد',solved:'تم حله اليوم',streak:'سلسلة {n} يوم',page:'{a}–{b}',done:'تم حل {n}',how:'انقر لوضع علامة، وانقر مرة أخرى لإزالتها. انقر مرتين بسرعة لوضع {p}. اسحب لوضع أو إزالة عدة علامات.',prep:'جارٍ تجهيز اللغز…',prepN:'نجهّز لغز {n}×{n}',prepS:'نجهّز لغزك…',lang:'English',ok:'الرئيسية',inprog:'المستوى {n} · قيد اللعب',resume:'استكمال {n}×{n}',playWith:'العب بـ',markWith:'علامة الاستبعاد',mAnimal:'علامة الحيوان',mX:'X كلاسيكية',
  easy:'سهل',medium:'متوسط',hard:'صعب',expert:'خبير',
  great:'اكتشاف رائع!',good:'حركة موفقة!',roll:'سلسلة رائعة!',unstop:'لا يمكن إيقافك!',speedy:'سريع جدًا!',miss:'ليس هنا! −1 محاولة',outT:'نفدت المحاولات',outD:'تابع بمحاولة إضافية، أو حاول مجددًا: تبقى {P} وتُمسح العلامات فقط.',retry:'حاول مرة أخرى',
  won_cat:'مياااو! رائع',won_dog:'هاو هاو! ممتاز',won_bunny:'قفزة رائعة!',won_duck:'كواك! رائع',
@@ -691,7 +727,7 @@ ar:{start:["تظن نفسك ذكيًا؟ هذه الشبكة قابلت من ه�
 const $=id=>document.getElementById(id);
 const KEY='whiskergrid.v1';
 const S0={lv:1,stars:{},best:{},daily:{last:0,streak:0,best:0,bestDay:0},sound:true,autoX:false,lang:'en',piece:'cat',mark:'x',saves:{},pts:0,lvPts:{},dd:{},cb:false,relaxed:false,nick:'',noAds:false,tut:false,hap:true,adWins:0,adT:0};
-const VERSION='2.3';
+const VERSION='2.4';
 const N=window.WGNative||null;const NATIVE=!!(N&&N.isNative);
 const haptic=k=>{if(S.hap&&N&&N.haptic)try{N.haptic(k)}catch(e){}};
 let S=structuredClone(S0),G=null,page=0,timer=null,actx=null,drag=null,pend=null,lastQ='';
@@ -1230,7 +1266,55 @@ function signOut(){cloudPush();setTimeout(()=>{AUTH=null;authSave();ensureAuth()
 function maybeAskSignIn(){if(SIGNED()||S.sgnAsked||!(PROV.apple||PROV.google)||(S.lv||1)<4)return;S.sgnAsked=true;save();setTimeout(()=>ask(t('sgnAsk'),t('sgnAskB'),()=>show('settings')),700)}
 /* links that open the app: zoolu://auth#… (sign-in) and https://khsol-studio.github.io/zoolu/?c=WG-… (challenge) */
 let lastLink='';function appLink(href){if(!href||href===lastLink)return;lastLink=href;const a=authParams(href);if(a){authReturn(a);return}
- try{const u=new URL(href);const c=u.searchParams.get('c')||(href.match(/WG-[A-Za-z0-9_-]+/)||[])[0];if(c&&/WG-/.test(c)){LCODE=c;if(S.tut)linkJoin()}}catch(e){}}
+ try{const u=new URL(href);const gq=u.searchParams.get('g');if(gq&&/^[A-Za-z0-9]{6}$/.test(gq)){GCODE=gq.toUpperCase();if(S.tut)gLinkJoin();return}const c=u.searchParams.get('c')||(href.match(/WG-[A-Za-z0-9_-]+/)||[])[0];if(c&&/WG-/.test(c)){LCODE=c;if(S.tut)linkJoin()}}catch(e){}}
+/* ---- groups: play together, weekly leaderboard (Supabase functions) ---- */
+const GURL=c=>'https://khsol-studio.github.io/zoolu/?g='+c;
+let GL=null,GV=null,GTAB='week',GCODE=null,gdMode=null;
+async function gRpc(fn,body){if(!await ensureAuth())throw{off:1};const r=await cFetch('/rest/v1/rpc/'+fn,{method:'POST',body:JSON.stringify(body||{})});const tx=await r.text();let j=null;try{j=tx?JSON.parse(tx):null}catch(e){}
+ if(!r.ok){if(r.status===401&&AUTH){AUTH.exp=0;authSave()}throw{msg:(j&&j.message)||'err'}}return j}
+const gErrTx=e=>e&&e.off||navigator.onLine===false?t('gOff'):e&&e.msg==='no_group'?t('gBadCode'):e&&e.msg==='group_full'?t('gFull'):e&&e.msg==='too_many_groups'?t('gTooMany'):t('gErr');
+const pName=m=>m&&m.name&&m.name.trim()?m.name.trim():t('gPlayer',{x:String(m&&m.id||'').slice(0,4).toUpperCase()});
+function gParse(v){v=String(v||'');const m=v.match(/[?&]g=([A-Za-z0-9]{6})/)||v.match(/[:：]\s*([A-Za-z0-9]{6})(?![A-Za-z0-9])/);if(m)return m[1].toUpperCase();const w=v.replace(/\s/g,'');return /^[A-Za-z0-9]{6}$/.test(w)?w.toUpperCase():''}
+async function openGroups(){show('grpS');renderGList(true);try{await cloudPush();GL=await gRpc('my_groups');renderGList()}catch(e){renderGList(false,gErrTx(e))}}
+function renderGList(loading,err){const L=[];
+ if(loading&&!GL)L.push(`<p class="gmsg">${t('gLoad')}</p>`);
+ else if(err&&!GL)L.push(`<p class="gmsg">${esc(err)}</p>`);
+ else if(GL&&GL.length)GL.forEach(g=>L.push(`<button class="gcard" data-g="${esc(g.id)}"><span class="gi">👥</span><span class="tx"><b>${esc(g.name)}</b><small>${+g.members===1?t('gMem1'):t('gMem',{n:g.members})} · ${t('gRank',{n:g.my_rank})}</small></span><span class="rk">›</span></button>`));
+ else L.push(`<p class="gmsg">${t('gNone')}</p>`);
+ L.push(`<button class="btn" data-ga="new"><span>${t('gNew')}</span><small>${t('gNewS')}</small></button><button class="btn" data-ga="join"><span>${t('gJoin')}</span><small>${t('gJoinS')}</small></button>`);
+ $('gList').innerHTML=L.join('')}
+async function openGroup(id){const was=GV&&GV.id===id&&GV.members?GV:null;GV=was||{id,loading:true,name:((GL||[]).find(g=>g.id===id)||{}).name||''};show('grpV');renderGBoard();
+ try{await cloudPush();GV=await gRpc('group_board',{p_group:id});renderGBoard()}catch(e){if(e&&e.msg==='not_member'){GL=null;openGroups();return}GV.err=gErrTx(e);GV.loading=false;renderGBoard();if(GV.members)toast(GV.err,true)}}
+function rankRows(ms,key){const a=[...ms].sort((x,y)=>((y[key]||0)-(x[key]||0))||(y.level-x.level)||pName(x).localeCompare(pName(y)));let r=0,prev=null;return a.map((m,i)=>{if(m[key]!==prev){r=i+1;prev=m[key]}return Object.assign({rank:r},m)})}
+const fmtWk=d=>{try{return new Date(d+'T12:00:00').toLocaleDateString(S.lang==='ar'?'ar-EG-u-nu-latn':'en-GB',{day:'numeric',month:'short'})}catch(e){return d}};
+function renderGBoard(){const b=GV||{};$('gvName').textContent=b.name||t('grpTitle');const L=[];
+ if(!b.members)L.push(`<p class="gmsg">${b.err?esc(b.err):t('gLoad')}</p>`);
+ else{
+  L.push(`<div class="gcode"><div class="tx"><small>${t('gCode')}</small><b dir="ltr">${esc(b.code)}</b></div><button class="sbtn main" data-ga="inv">${t('gInvite')}</button></div>`);
+  L.push(`<div class="gtabs" role="tablist"><button role="tab" data-gt="week" aria-selected="${GTAB==='week'}">${t('gWeek')}</button><button role="tab" data-gt="all" aria-selected="${GTAB==='all'}">${t('gAll')}</button></div>`);
+  const key=GTAB==='week'?'week':'score',rows=rankRows(b.members,key),lw=Math.max(0,...b.members.map(m=>m.last_week||0)),md=['🥇','🥈','🥉'];
+  L.push('<div class="lb">'+rows.map(m=>{const v=m[key]||0,medal=v>0&&m.rank<=3?md[m.rank-1]:'',win=lw>0&&m.last_week===lw;
+   return `<div class="lbr${m.me?' me':''}"><span class="pos${medal?' md':''}">${medal||m.rank}</span><span class="tx"><b>${esc(pName(m))}${m.me?` (${t('gYou')})`:''}</b><small>${t('gLvl',{n:m.level})}${m.id===b.owner?' · '+t('gOwner'):''}${win?' · '+t('gLast'):''}</small></span><span class="pt"><span dir="ltr">${v.toLocaleString('en-US')}</span><small>${t('gPts')}</small></span>${b.is_owner?(m.me?'<span class="rm"></span>':`<button class="rm" data-rm="${esc(m.id)}" aria-label="${esc(t('gRmGo'))}">✕</button>`):''}</div>`}).join('')+'</div>');
+  L.push(`<p class="gfoot">${GTAB==='week'?t('gReset',{d:fmtWk(b.week_start)}):t('gAllD')}<br>${t('gHint')}</p>`);
+  L.push(`<button class="btn soft-bad" data-ga="leave">${t('gLeave')}</button>`)}
+ $('gBoard').innerHTML=L.join('')}
+function gDialog(mode){gdMode=mode;const nn=!(S.nick&&S.nick.trim()),i=$('gdIn');$('gdT').textContent=t(mode==='new'?'gCreateT':'gJoinT');$('gdD').textContent=t(mode==='new'?'gCreateD':'gJoinD');
+ i.value=mode==='join'&&GCODE?GCODE:'';i.placeholder=t(mode==='new'?'gNamePh':'gCodePh');i.maxLength=mode==='new'?30:200;i.style.textTransform=mode==='join'?'uppercase':'';i.dir=mode==='join'?'ltr':'auto';
+ $('gdNick').hidden=!nn;$('gdNick').value='';$('gdNick').placeholder=t('gNickPh');$('gdErr').hidden=true;$('gdGo').textContent=t(mode==='new'?'gCreateGo':'gJoinGo');$('gdGo').disabled=false;$('gDlg').classList.add('on');setTimeout(()=>(nn?$('gdNick'):i).focus(),60)}
+$('gdNo').onclick=()=>{$('gDlg').classList.remove('on');GCODE=null};
+$('gdGo').onclick=async()=>{const err=m=>{$('gdErr').textContent=m;$('gdErr').hidden=false;haptic('error')};
+ if(!$('gdNick').hidden){const n=$('gdNick').value.trim().slice(0,16);if(!n)return err(t('gNeedName'));S.nick=n;save()}
+ const v=$('gdIn').value.trim(),code=gParse(v);
+ if(gdMode==='new'&&!v)return err(t('gNeedGName'));
+ if(gdMode==='join'&&!code)return err(t('gBadCode'));
+ $('gdGo').disabled=true;
+ try{await cloudPush();const g=await gRpc(gdMode==='new'?'create_group':'join_group',gdMode==='new'?{p_name:v.slice(0,30)}:{p_code:code});
+  $('gDlg').classList.remove('on');GCODE=null;GL=null;const made=gdMode==='new';toast(made?t('gMade'):t('gJoined',{g:g.name}));haptic('success');await openGroup(g.id);if(made)setTimeout(gInvite,500)}
+ catch(e){$('gdGo').disabled=false;err(gErrTx(e))}};
+async function gInvite(){if(!GV||!GV.code)return;const x=t('gInvMsg',{g:GV.name,c:GV.code,U:GURL(GV.code)});
+ try{if(NATIVE&&N.share){await N.share(x);return}if(navigator.share){await navigator.share({text:x});return}}catch(e){if(e&&e.name==='AbortError')return}
+ const ok=await copyText(x);toast(ok?t('gCopied'):x)}
+function gLinkJoin(){if(!GCODE||!S.tut)return;setTimeout(()=>{openGroups();gDialog('join')},400)}
 async function cloudDelete(){try{if(!await ensureAuth())return false;const r=await cFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});if(!r.ok)return false;AUTH=null;authSave();return true}catch(e){return false}}
 function maybeAd(){if(!NATIVE||S.noAds||S.cNoAds||!N.ads||S.lv<=10)return;if((S.adWins||0)>=3&&Date.now()-(S.adT||0)>=240000){S.adWins=0;S.adT=Date.now();save();try{N.ads.interstitial()}catch(e){}}}
 /* ---------- challenge codes ---------- */
@@ -1293,8 +1377,9 @@ function renderTut(){$('tDots').innerHTML=[0,1,2,3].map(i=>`<i class="${i===tSte
  $('tBody').innerHTML=tStep<3?`<p>${esc(t(['t1D','t2D','t3D'][tStep]))}</p>`:`<ul class="tl">${['t4a','t4b','t4c','t4d','t4e'].map(k=>`<li>${esc(t(k))}</li>`).join('')}</ul>`;
  $('tBack').style.visibility=tStep?'visible':'hidden';$('tNext').textContent=tStep<3?t('tutNext'):t('tutGo');$('tSkip').style.visibility=tStep<3?'visible':'hidden'}
 function openTut(){tStep=0;renderTut();$('tut').classList.add('on')}
-function closeTut(){$('tut').classList.remove('on');if(!S.tut){S.tut=true;save()}linkJoin()}
+function closeTut(){$('tut').classList.remove('on');if(!S.tut){S.tut=true;save()}linkJoin();gLinkJoin()}
 let LCODE=null;try{const u=new URL(location.href),q=u.searchParams.get('c')||(u.hash.match(/WG-[A-Za-z0-9_-]+/)||[])[0];if(q&&/WG-/.test(q)){LCODE=q;u.searchParams.delete('c');u.hash='';history.replaceState(null,'',u.pathname+u.search)}}catch(e){}
+try{const u=new URL(location.href),g=u.searchParams.get('g');if(g&&/^[A-Za-z0-9]{6}$/.test(g)){GCODE=g.toUpperCase();u.searchParams.delete('g');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
 function linkJoin(){if(!LCODE||!S.tut)return;const c=LCODE;LCODE=null;setTimeout(()=>{$('codeIn').value=c;$('codeGo').onclick()},350)}
 $('tNext').onclick=()=>{if(tStep<3){tStep++;renderTut()}else closeTut()};$('tBack').onclick=()=>{if(tStep>0){tStep--;renderTut()}};$('tSkip').onclick=closeTut;
 $('bHow').onclick=openTut;$('gHow').onclick=openTut;
@@ -1325,13 +1410,20 @@ $('sList').onclick=async e=>{const sw=e.target.closest('[data-sw]'),p=e.target.c
  else if(act==='restore'){try{if(await N.iap.restore()){S.noAds=true;save();renderSettings()}}catch(e){}}};
 /* hardware back button on Android */
 window.addEventListener('wg-back',()=>{const ov=[...document.querySelectorAll('.ov.on')].pop();if(ov){if(ov.id==='tut')closeTut();else if(ov.id!=='win'&&ov.id!=='lose')ov.classList.remove('on');return}
- const cur=document.querySelector('.scr.on').id;if(cur==='game')$('gBack').click();else if(cur!=='home')show('home');else if(N&&N.exit)N.exit()});
+ const cur=document.querySelector('.scr.on').id;if(cur==='game')$('gBack').click();else if(cur==='grpV')openGroups();else if(cur==='grpS')show('chalS');else if(cur!=='home')show('home');else if(N&&N.exit)N.exit()});
 
 /* ---------- menus ---------- */
 $('bCont').onclick=()=>startGame('level',S.lv,sizeFor(S.lv));
 $('bDaily').onclick=()=>startGame('daily',0,8,today());
 $('bLevels').onclick=()=>{page=Math.floor((S.lv-1)/30);show('levels')};
 $('bChal').onclick=()=>show('chalS');$('cBack').onclick=()=>show('home');
+$('bGrp').onclick=openGroups;$('gsBack').onclick=()=>show('chalS');$('gvBack').onclick=openGroups;$('gvRef').onclick=()=>{if(GV&&GV.id)openGroup(GV.id)};
+$('gList').onclick=e=>{const g=e.target.closest('[data-g]'),a=e.target.closest('[data-ga]');if(g)openGroup(g.dataset.g);else if(a)gDialog(a.dataset.ga)};
+$('gBoard').onclick=e=>{const tb=e.target.closest('[data-gt]'),a=e.target.closest('[data-ga]'),rm=e.target.closest('[data-rm]');
+ if(tb){GTAB=tb.dataset.gt;renderGBoard();return}
+ if(rm){const m=GV.members.find(x=>x.id===rm.dataset.rm);if(!m)return;ask(t('gRm',{n:pName(m)}),t('gRmGo'),async()=>{try{await gRpc('remove_member',{p_group:GV.id,p_player:m.id});openGroup(GV.id)}catch(e){toast(gErrTx(e),true)}});return}
+ if(!a)return;if(a.dataset.ga==='inv')gInvite();
+ else if(a.dataset.ga==='leave'){const id=GV.id;ask(t('gLeaveQ',{g:GV.name}),t('gLeave'),async()=>{try{await gRpc('leave_group',{p_group:id});GL=null;GV=null;openGroups()}catch(e){toast(gErrTx(e),true)}})}};
 $('sizes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S.saves['Q'+n])askQuick(n);else startGame('quick',0,n,Math.floor(Math.random()*1e9))};
 $('lvGrid').onclick=e=>{const b=e.target.closest('[data-lv]');if(b&&!b.disabled){const n=+b.dataset.lv;startGame('level',n,sizeFor(n),n)}};
 $('pPrev').onclick=()=>{if(page>0){page--;renderLevels()}};$('pNext').onclick=()=>{page++;renderLevels()};
@@ -1345,7 +1437,7 @@ async function start(data){try{let raw=null;if(N&&N.store)try{raw=await N.store.
  if(data&&data.S)S=Object.assign(structuredClone(S0),data.S);
  if(S.gv!==2){S.saves={};S.gv=2;save()}S.saves=S.saves||{};for(const k of ['Q','C']){const v=S.saves[k];if(v){delete S.saves[k];S.saves[k==='Q'?'Q'+v.n:'C'+v.n+'-'+v.seed]=v;save()}}
  if(S.piece==='bear'){S.piece='duck';save()}if(!PIECES.includes(S.piece))S.piece='cat';if(S.mark!=='x'){S.mark='x';save()}if(!S.ax0){S.autoX=false;S.ax0=1;save()}if(!S.stk){S.stk={last:S.daily.last||0,n:S.daily.streak||0};save()}if(!S.lv3){for(const k of Object.keys(S.saves))if(k[0]==='L')delete S.saves[k];S.lv3=1;save()}for(const k of Object.keys(S.saves))if(k[0]==='L'&&k!=='L'+S.lv){delete S.saves[k];save()}S.saves=S.saves||{};
- applyLang();renderHome();{const ar=authParams(location.href);if(ar){history.replaceState(null,'',location.pathname);setTimeout(()=>authReturn(ar),300)}else setTimeout(cloudPull,1500)}loadProv();window.addEventListener('wg-url',e=>appLink(e.detail));document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});if(!S.tut)openTut();else if(LCODE)setTimeout(linkJoin,900);
+ applyLang();renderHome();{const ar=authParams(location.href);if(ar){history.replaceState(null,'',location.pathname);setTimeout(()=>authReturn(ar),300)}else setTimeout(cloudPull,1500)}loadProv();window.addEventListener('wg-url',e=>appLink(e.detail));document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});if(!S.tut)openTut();else if(LCODE)setTimeout(linkJoin,900);else if(GCODE)setTimeout(gLinkJoin,700);
  if(N&&N.iap&&N.iap.onOwned)N.iap.onOwned(()=>{S.noAds=true;save()});
  const c=data&&data.cur;if(c&&S.saves[c])startGame(S.saves[c].mode,S.saves[c].lv,S.saves[c].n,S.saves[c].seed)}
 function bootPrep(){const t0=performance.now();try{if(S&&S.tut){const lv=S.lv||1,n=sizeFor(lv);makePuzzle(n,levelSeed(lv))}}catch(e){}
