@@ -1287,7 +1287,7 @@ function signOut(){cloudPush();setTimeout(()=>{AUTH=null;authSave();ensureAuth()
 /* one gentle reminder, after a few levels, for guests */
 function maybeAskSignIn(){if(SIGNED()||S.sgnAsked||!(PROV.apple||PROV.google)||(S.lv||1)<4)return;S.sgnAsked=true;save();setTimeout(()=>ask(t('sgnAsk'),t('sgnAskB'),()=>show('settings')),700)}
 /* links that open the app: zoolu://auth#… (sign-in) and https://khsol-studio.github.io/zoolu/?c=WG-… (challenge) */
-let lastLink='';function appLink(href){if(!href||href===lastLink)return;lastLink=href;const a=authParams(href);if(a){authReturn(a);return}
+let lastLink='',lastLinkAt=0;function appLink(href){if(!href)return;const now=Date.now();if(href===lastLink&&now-lastLinkAt<3000)return;lastLink=href;lastLinkAt=now;const a=authParams(href);if(a){authReturn(a);return}
  try{const u=new URL(href);const gq=u.searchParams.get('g');if(gq&&/^[A-Za-z0-9]{6}$/.test(gq)){GCODE=gq.toUpperCase();if(S.tut)gLinkJoin();return}const c=u.searchParams.get('c')||(href.match(/WG-[A-Za-z0-9_-]+/)||[])[0];if(c&&/WG-/.test(c)){LCODE=c;if(S.tut)linkJoin()}}catch(e){}}
 /* ---- player name on home: style, greeting line, mood of the day ---- */
 const GREET={en:{m:['Got your coffee? ☕','Fresh mind, fresh board ☀️','Good morning, puzzle brain','Rise and solve 🐾','Morning focus mode: on'],
@@ -1378,7 +1378,7 @@ $('gdGo').onclick=async()=>{const err=m=>{$('gdErr').textContent=m;$('gdErr').hi
 async function gInvite(){if(!GV||!GV.code)return;const x=t('gInvMsg',{g:GV.name,c:GV.code,U:GURL(GV.code)});
  try{if(NATIVE&&N.share){await N.share(x);return}if(navigator.share){await navigator.share({text:x});return}}catch(e){if(e&&e.name==='AbortError')return}
  const ok=await copyText(x);toast(ok?t('gCopied'):x)}
-function gLinkJoin(){if(!GCODE||!S.tut)return;setTimeout(()=>{openGroups();gDialog('join')},400)}
+function gLinkJoin(){if(!GCODE||!S.tut)return;clearForLink();setTimeout(()=>{openGroups();gDialog('join')},400)}
 async function cloudDelete(){try{if(!await ensureAuth())return false;const r=await cFetch('/rest/v1/rpc/delete_me',{method:'POST',body:'{}'});if(!r.ok)return false;AUTH=null;authSave();return true}catch(e){return false}}
 function maybeAd(){if(!NATIVE||S.noAds||S.cNoAds||!N.ads||S.lv<=10)return;if((S.adWins||0)>=3&&Date.now()-(S.adT||0)>=240000){S.adWins=0;S.adT=Date.now();save();try{N.ads.interstitial()}catch(e){}}}
 /* ---------- challenge codes ---------- */
@@ -1444,7 +1444,8 @@ function openTut(){tStep=0;renderTut();$('tut').classList.add('on')}
 function closeTut(){$('tut').classList.remove('on');if(!S.tut){S.tut=true;save()}linkJoin();gLinkJoin()}
 let LCODE=null;try{const u=new URL(location.href),q=u.searchParams.get('c')||(u.hash.match(/WG-[A-Za-z0-9_-]+/)||[])[0];if(q&&/WG-/.test(q)){LCODE=q;u.searchParams.delete('c');u.hash='';history.replaceState(null,'',u.pathname+u.search)}}catch(e){}
 try{const u=new URL(location.href),g=u.searchParams.get('g');if(g&&/^[A-Za-z0-9]{6}$/.test(g)){GCODE=g.toUpperCase();u.searchParams.delete('g');history.replaceState(null,'',u.pathname+u.search+u.hash)}}catch(e){}
-function linkJoin(){if(!LCODE||!S.tut)return;const c=LCODE;LCODE=null;setTimeout(()=>{$('codeIn').value=c;$('codeGo').onclick()},350)}
+function clearForLink(){try{if(G&&!G.done&&G.P)saveGame()}catch(e){}closeHint();document.querySelectorAll('.ov.on').forEach(o=>{if(o.id!=='tut')o.classList.remove('on')})}
+function linkJoin(){if(!LCODE||!S.tut)return;const c=LCODE;LCODE=null;clearForLink();setTimeout(()=>{$('codeIn').value=c;$('codeGo').onclick()},350)}
 $('tNext').onclick=()=>{if(tStep<3){tStep++;renderTut()}else closeTut()};$('tBack').onclick=()=>{if(tStep>0){tStep--;renderTut()}};$('tSkip').onclick=closeTut;
 $('bHow').onclick=openTut;$('gHow').onclick=openTut;
 /* ---------- settings ---------- */
