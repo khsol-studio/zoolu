@@ -387,7 +387,7 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
 @keyframes pop{0%{transform:scale(.3)}70%{transform:scale(1.12)}100%{transform:scale(1)}}
 @keyframes shake{20%{transform:translateX(-5px)}40%{transform:translateX(5px)}60%{transform:translateX(-3px)}80%{transform:translateX(3px)}}
 @keyframes glow{0%{box-shadow:inset 0 0 0 0 #fff}40%{box-shadow:inset 0 0 0 6px #fff}100%{box-shadow:inset 0 0 0 0 #fff}}
-.toast{position:absolute;top:8px;left:50%;transform:translate(-50%,0);padding:8px 18px;border-radius:999px;background:var(--good);color:#fff;font-weight:800;font-size:18px;pointer-events:none;opacity:0;white-space:nowrap;z-index:3}
+.toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 70px);left:50%;transform:translate(-50%,0);width:max-content;max-width:calc(100vw - 32px);box-sizing:border-box;padding:9px 18px;border-radius:20px;background:var(--good);color:#fff;font-weight:800;font-size:17px;line-height:1.3;text-align:center;white-space:normal;overflow-wrap:anywhere;pointer-events:none;opacity:0;z-index:60;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .toast.on{animation:toast 1.3s ease-out}
 .toast.bad{background:var(--bad)}
 @keyframes toast{0%{opacity:0;transform:translate(-50%,10px) scale(.8)}15%{opacity:1;transform:translate(-50%,0) scale(1.05)}75%{opacity:1}100%{opacity:0;transform:translate(-50%,-8px)}}
@@ -465,7 +465,7 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
  <div id="pline" aria-live="polite"></div><div class="bub"><svg id="bAv"><use href="#cat"/></svg><p id="quote"></p></div>
  <div class="top"><button class="ib" id="gBack" aria-label="Back">‹</button><h2 id="gTitle"></h2><span class="tm" id="tm">0:00</span><button class="ib" id="gSkip" aria-label="Skip level (test)" hidden style="background:#ffd84d">⏭</button><button class="ib" id="gRestart" aria-label="Restart">↻</button><button class="ib" id="gHow" aria-label="How to play">?</button><button class="ib" id="gShare" aria-label="Share"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 8l5-5 5 5"/><path d="M5 12v6.5A2.5 2.5 0 0 0 7.5 21h9a2.5 2.5 0 0 0 2.5-2.5V12"/></svg></button></div>
  <div class="sub"><span class="diff" id="diff"></span><span class="hearts" id="hearts"></span></div>
- <div class="wrap"><div class="trk" id="trk"></div><div class="bf" dir="ltr"><span></span><div class="axt" id="axT"></div><div class="axl" id="axL"></div><div class="board" id="board" dir="ltr"></div></div><div class="toast" id="toast"></div></div>
+ <div class="wrap"><div class="trk" id="trk"></div><div class="bf" dir="ltr"><span></span><div class="axt" id="axT"></div><div class="axl" id="axL"></div><div class="board" id="board" dir="ltr"></div></div></div>
  <div class="ctl" id="ctl"><button id="whyB" hidden></button>
   <button class="btn" id="bUndo"><i class="bi">↶</i><span data-t="undo">Undo</span></button>
   <button class="btn" id="bClear"><i class="bi">🧹</i><span data-t="clear">Clear</span></button>
@@ -771,7 +771,7 @@ ar:{start:["تظن نفسك ذكيًا؟ هذه الشبكة قابلت من ه�
 const $=id=>document.getElementById(id);
 const KEY='whiskergrid.v1';
 const S0={lv:1,stars:{},best:{},daily:{last:0,streak:0,best:0,bestDay:0},sound:true,autoX:false,lang:'en',piece:'cat',mark:'x',saves:{},pts:0,lvPts:{},dd:{},cb:false,relaxed:false,nick:'',noAds:false,tut:false,hap:true,adWins:0,adT:0};
-const VERSION='2.6';
+const VERSION='2.6.1';
 const N=window.WGNative||null;const NATIVE=!!(N&&N.isNative);
 const haptic=k=>{if(S.hap&&N&&N.haptic)try{N.haptic(k)}catch(e){}};
 let S=structuredClone(S0),G=null,page=0,timer=null,actx=null,drag=null,pend=null,lastQ='';
@@ -1092,7 +1092,7 @@ function setM(i,v,batch,M=G.marks){if(M[i]===v)return;batch&&batch.push([i,M[i]]
 function placePiece(i,batch){setM(i,2,batch);if(!S.autoX)return;for(let j=0;j<G.n*G.n;j++)if(j!==i&&!G.marks[j]&&sees(i,j))setM(j,1,batch)}
 function autoXAll(batch){if(!S.autoX||!G||!G.P)return;for(let i=0;i<G.n*G.n;i++)if(G.marks[i]===2)for(let j=0;j<G.n*G.n;j++)if(j!==i&&!G.marks[j]&&sees(i,j))setM(j,1,batch)}
 function commit(batch,pop){{const w=document.getElementById('whyB');if(w)w.hidden=true}if(!batch.length)return;G.undo.push(batch);if(G.undo.length>300)G.undo.shift();paint(pop);saveGame()}
-function toast(txt,bad){const el=$('toast');el.textContent=txt;el.classList.toggle('bad',!!bad);el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
+function toast(txt,bad){const el=$('toast'),n=String(txt).length;el.textContent=txt;el.classList.toggle('bad',!!bad);el.style.animationDuration=Math.min(5.5,Math.max(1.8,1.2+n*0.06)).toFixed(2)+'s';el.classList.remove('on');void el.offsetWidth;el.classList.add('on')}
 const cellAt=(x,y)=>{const el=document.elementFromPoint(x,y);return el&&el.classList.contains('c')&&el.parentNode===$('board')?+el.dataset.i:-1};
 
 function markPlayed(){if(!G||(G.mode!=='level'&&G.mode!=='daily'))return;const s=S.stk;if(s.last!==today()){s.n=s.last===prevDay(today())?s.n+1:1;s.last=today();save();stkSpare()}}
@@ -1578,5 +1578,6 @@ window.claude?.hot?.snapshot?.(()=>{if(G&&!G.done)saveGame();return{S,cur:G&&!G.
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
 </script>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
