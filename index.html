@@ -157,6 +157,7 @@ h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
 .nst{display:flex;gap:6px}.nst button{flex:1;min-height:46px;border-radius:12px;background:var(--bg);font-weight:800;font-size:18px;padding:0 6px}.nst button[aria-pressed=true]{box-shadow:inset 0 0 0 2.5px var(--acc)}
 .nst .hnm{font-size:18px;padding:0} #bLevels{display:none!important}
 #home.qopen .mini,#home.qopen .tag{display:none}
+#home .mini{flex:none;max-height:none;aspect-ratio:auto}#home.tight .tag{display:none}#home.tight2 .hmood{display:none}#home.tight3 .hgr{display:none}
 @media (max-height:760px){#home .tag{display:none}#home h1{font-size:38px}.hmain{gap:8px;padding-block:4px}.menu{gap:8px}.menu .btn{min-height:44px;padding-block:5px}#unf .ug{padding-block:6px}}
 @media (max-height:640px){.hmood{display:none}.hnm{font-size:28px}#home h1{font-size:32px}.menu .btn{min-height:40px}}
 .split{display:grid;grid-template-columns:minmax(0,1fr) 56px;gap:8px}
@@ -827,7 +828,13 @@ function renderHome(){renderHPick();renderName();$('hPtsN').textContent=S.pts.to
  $('sizes').innerHTML=[5,6,7,8,9,10].map(n=>{const q=isProg(S.saves['Q'+n]);return`<button class="btn${q?' prog':''}" data-n="${n}">${n}×${n}${q?`<small>${t('inProgS')}</small>`:''}</button>`}).join('');
  renderUnf();
  const ds=S.saves['D'+today()];if(isProg(ds)&&!S.dd[today()])$('dInfo').textContent=t('inProgS');
-  renderMini()}
+  renderMini();fitHome()}
+function fitHome(){const h=$('home');if(!h||!h.classList.contains('on')||h.classList.contains('qopen'))return;const hm=h.querySelector('.hmain'),m=$('mini');if(!hm||!m)return;h.classList.remove('tight','tight2','tight3');
+ const free=()=>{const cs=getComputedStyle(hm),gap=parseFloat(cs.rowGap)||0,kids=[...hm.children].filter(e=>e.offsetParent!==null);let used=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+gap*(kids.length-1);kids.forEach(e=>{if(e!==m)used+=e.offsetHeight});return hm.clientHeight-used-12-6};
+ for(const c of['tight','tight2','tight3']){if(free()>=120)break;h.classList.add(c)}
+ const sz=Math.round(Math.max(110,Math.min(200,window.innerWidth*0.55,free())));m.style.width=m.style.height=sz+'px'}
+try{document.fonts.ready.then(()=>fitHome())}catch(e){}
+window.addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fitHome,150)});
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const swRow=(k,title,desc)=>`<div class="sr"><div class="tx"><b>${t(title)}</b><small>${t(desc)}</small></div><button class="swt" role="switch" aria-checked="${!!S[k]}" aria-label="${t(title)}" data-sw="${k}"></button></div>`;
 function renderSettings(){const L=[];if(S.dyk==null)S.dyk=true;
