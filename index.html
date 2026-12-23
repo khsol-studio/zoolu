@@ -824,7 +824,7 @@ function renderHPick(){const h=$('hPick');if(!h)return;h.innerHTML=`<span>${t('p
 function renderHome(){renderHPick();renderName();$('hPtsN').textContent=S.pts.toLocaleString(S.lang==='ar'?'ar-EG':'en-US');{const sv=S.saves['L'+S.lv];$('cT').textContent=t('level',{n:S.lv});$('cCh').textContent=S.lv<=5?t('chWarm',{p:S.lv}):isBoss(S.lv)?t('chBoss',{c:Math.ceil(S.lv/10)}):t('chPos',{c:Math.ceil(S.lv/10),p:(S.lv-1)%10+1});$('cLv').textContent=isProg(sv)?t('contF',{F:progF(sv),N:sv.n}):t('playNow')}
  const d=S.daily;$('dInfo').textContent=S.dd[today()]?t('solved'):'8×8';  {const k=liveStreak(),played=(S.stk||{}).last===today(),el=$('hStk');$('hStkN').textContent=k;$('hStkL').textContent=t(k===1?'stkDay':'stkDays');el.classList.toggle('off',!k);el.classList.toggle('wait',!!k&&!played);el.title=t(!k?'stkStart':played?'stkDone':'stkKeep')}
  const lp=Object.entries(S.saves).filter(([k,v])=>k[0]==='L'&&k!=='L'+S.lv&&isProg(v)).length;$('lInfo').textContent=lp?t('donePlus',{n:Object.keys(S.stars).length,k:lp}):t('done',{n:Object.keys(S.stars).length});  const dp=Object.entries(S.saves).filter(([k,v])=>k[0]==='D'&&k!=='D'+today()&&isProg(v)).length;$('bArch').dataset.badge=dp||'';  const qp=Object.entries(S.saves).filter(([k,v])=>(k[0]==='Q'||k[0]==='C')&&isProg(v)).length;$('qInfo').textContent=qp?t('qProg',{k:qp}):t('chalBtnS');
- $('sizes').innerHTML=[5,6,7,8,9,10].map(n=>{const q=S.saves['Q'+n];return`<button class="btn${q?' prog':''}" data-n="${n}">${n}×${n}${q?`<small>${t('inProgS')}</small>`:''}</button>`}).join('');
+ $('sizes').innerHTML=[5,6,7,8,9,10].map(n=>{const q=isProg(S.saves['Q'+n]);return`<button class="btn${q?' prog':''}" data-n="${n}">${n}×${n}${q?`<small>${t('inProgS')}</small>`:''}</button>`}).join('');
  renderUnf();
  const ds=S.saves['D'+today()];if(isProg(ds)&&!S.dd[today()])$('dInfo').textContent=t('inProgS');
   renderMini()}
@@ -1453,7 +1453,7 @@ $('shShare').onclick=async()=>{const x=$('shareTx').value;try{if(NATIVE&&N.share
 $('bCode').onclick=()=>{$('codeIn').value='';$('codeErr').hidden=true;$('codeDlg').classList.add('on');setTimeout(()=>$('codeIn').focus(),50)};
 $('codeNo').onclick=()=>$('codeDlg').classList.remove('on');$('delNo').onclick=()=>{delK=null;$('delDlg').classList.remove('on')};$('delGo').onclick=()=>{if(delK){delete S.saves[delK];save();haptic('light')}delK=null;$('delDlg').classList.remove('on');renderHome()};
 $('codeGo').onclick=()=>{const c=readCode($('codeIn').value);if(!c){$('codeErr').textContent=t('codeBad');$('codeErr').hidden=false;haptic('error');return}$('codeDlg').classList.remove('on');CH=c;
- const sc=S.saves['C'+c.n+'-'+c.seed],mine=!!(sc&&sc.marks.some(v=>v));
+ const sc=S.saves['C'+c.n+'-'+c.seed],mine=isProg(sc);
  if(!(c.marks&&c.marks.some(v=>v))&&!mine){startGame('chal',c.lv,c.n,c.seed,true);return}
  const f=c.name||t('friend'),F=c.marks?c.marks.filter(v=>v===2).length:0;JC=c;JACT=null;jLabels('joinCont','joinFresh');
  $('jTitle').textContent=t('joinT',{f});$('jDesc').textContent=t('joinD',{f,F,N:c.n});
@@ -1555,7 +1555,7 @@ async function gSubmitWin(){const g=G.grp;if(!g||g.played||g.closed)return;const
 let gBadgeAt=0;async function gBadge(force){if(!AUTH||!AUTH.uid)return;const now=Date.now();if(!force&&now-gBadgeAt<60000)return;gBadgeAt=now;
  try{const L=await gRpc('my_groups');GL=L;const n=L.reduce((a,g)=>a+(g.new_boards||0),0);$('bChal').classList.toggle('bdot',n>0);$('bGrp').classList.toggle('bdot',n>0);if($('grpS').classList.contains('on'))renderGList()}catch(e){}}
 
-$('sizes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(S.saves['Q'+n])askQuick(n);else startGame('quick',0,n,Math.floor(Math.random()*1e9))};
+$('sizes').onclick=e=>{const b=e.target.closest('[data-n]');if(!b)return;const n=+b.dataset.n;if(isProg(S.saves['Q'+n]))askQuick(n);else startGame('quick',0,n,Math.floor(Math.random()*1e9))};
 $('lvGrid').onclick=e=>{const b=e.target.closest('[data-lv]');if(b&&!b.disabled){const n=+b.dataset.lv;startGame('level',n,sizeFor(n),n)}};
 $('pPrev').onclick=()=>{if(page>0){page--;renderLevels()}};$('pNext').onclick=()=>{page++;renderLevels()};
 $('lBack').onclick=()=>show('home');
