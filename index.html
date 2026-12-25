@@ -1189,7 +1189,7 @@ const endDrag=()=>{brushEnd();if(!drag)return;const d=drag;drag=null;if(d.moved)
   lastTap=null;tryPiece(i);return}
  const v=G.marks[i];if(v===2){pet(i);return}if(v===3){trapShake(i);lastTap=null;return}const b=[];if(v===0){setM(i,1,b);sX();haptic('light')}else setM(i,0,b);commit(b);lastTap={i,t:now,b}};
 function trapShake(i){const el=$('board').children[i];el.classList.remove('tshake');void el.offsetWidth;el.classList.add('tshake');setTimeout(()=>el.classList.remove('tshake'),450);haptic('light')}
-function pet(i){const el=$('board').children[i];el.classList.remove('pet');void el.offsetWidth;el.classList.add('pet');setTimeout(()=>el.classList.remove('pet'),750);sPiece();haptic('light')}
+function pet(i){const el=$('board').children[i];el.classList.remove('pet');void el.offsetWidth;el.classList.add('pet');setTimeout(()=>el.classList.remove('pet'),750);{const now=Date.now();if(now-(pet.t||0)>1000){pet.t=now;aCall()}else sPiece()}haptic('light')}
 $('board').addEventListener('pointerup',endDrag);$('board').addEventListener('pointercancel',endDrag);
 
 $('bUndo').onclick=()=>{if(!G||G.done)return;const b=G.undo.pop();if(!b)return;for(let k=b.length-1;k>=0;k--)if(G.marks[b[k][0]]!==3)G.marks[b[k][0]]=b[k][1];paint();saveGame()};
