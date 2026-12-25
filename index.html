@@ -832,7 +832,7 @@ function musStop(fast){if(!mus)return;const s=mus,g=musG,t=actx.currentTime;mus=
 function musSync(){document.querySelectorAll('.mbtn').forEach(b=>{b.setAttribute('aria-pressed',!!S.music);b.classList.toggle('off',!S.music)})}
 function musToggle(){S.music=!S.music;save();musSync();if(S.music)musStart();else musStop();haptic('light')}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)musStop(true);else if(S.music)setTimeout(musStart,300)});
-['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}sOut();sfxLoad();if(S.music&&!mus)musStart()},{capture:true,passive:true}));
+['pointerdown','touchend','keydown'].forEach(ev=>addEventListener(ev,()=>{try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}sOut();sfxLoad();if(S.music&&!mus)musStart()},{capture:true,passive:true}));
 const SCALE=[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51,1567.98,1760];
 const sX=()=>smp('x');
 const sBad=()=>smp('thud');
