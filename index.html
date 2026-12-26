@@ -91,6 +91,8 @@
 .lbring .rg{animation:lbSpin 24s linear infinite;transform-origin:50px 50px}@keyframes lbSpin{to{transform:rotate(360deg)}}
 .lblanes{flex:none;width:100%;max-width:420px;margin:0 auto 8px;height:124px}.lblanes svg{width:100%;height:100%;overflow:visible}
 .run{animation:lbBob 1.1s ease-in-out infinite}.run.b{animation-delay:-.3s}.run.c{animation-delay:-.6s}.run.d{animation-delay:-.85s}@keyframes lbBob{50%{transform:translateY(-3px)}}
+#win{overflow-y:auto;align-content:safe center}#win .card{gap:8px;margin:auto}#win .aniBox{height:min(170px,20svh)}#win .stats div{padding:5px 8px}#win .stats b{font-size:21px}
+.wsub .btn{font-size:15px;padding-block:10px}.wsub:has(>[hidden]){grid-template-columns:1fr}
 .wrow{display:grid;gap:8px}.wrow.two{grid-template-columns:1fr 1fr}.wrow>[hidden]{display:none}.wrow .btn{min-width:0;padding-inline:8px}
 .bbh{position:absolute;z-index:2;border:0;background:none;padding:0;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;font:inherit;color:var(--ink)}.bbh[hidden]{display:none}.bbh svg{width:100%;height:auto;overflow:visible;display:block}
 .bbh b{font-size:11.5px;font-weight:900;white-space:nowrap;border-radius:999px;padding:2px 8px;background:color-mix(in srgb,#ff5d7a 18%,var(--panel))}.bbh.on b{background:linear-gradient(135deg,#ff5d7a,#ff8a3d);color:#fff}
@@ -665,8 +667,7 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
  <div class="stats"><div><b id="wTime"></b><span data-t="time">Time</span></div><div><b id="wBest"></b><span data-t="best">Best</span></div></div>
  <div class="cmp" id="wCmp" hidden></div>
  <div class="wrow" id="wRow"><button class="btn bomb" id="wBB" hidden data-t="bbPlay">❤️‍🔥 Play BOMBOM</button><button class="btn main" id="wNext"></button></div>
- <button class="btn" id="wShare" data-t="challenge">Challenge a friend</button>
- <button class="btn" id="wHome" data-t="home">Home</button>
+ <div class="wrow two wsub" id="wSub"><button class="btn" id="wShare" data-t="challenge">Challenge a friend</button> <button class="btn" id="wHome" data-t="home">Home</button></div>
 </div></div>
 <div class="ov" id="dyk"><div class="card dykc">  <div class="dykh" id="dykH">💡 Did you know?</div>  <div class="fk" id="dykK"></div>  <p class="dykt" id="dykT"></p>  <button class="btn main" id="dykGo"></button>  <button class="btn lnk" id="dykMore"></button>  <button class="dykOff" id="dykOff"></button> </div></div>
 <div class="ov qsov" id="qs"><div class="qsh" id="qsh" role="dialog" aria-label="Quick settings"><div class="qpet" id="qPet"></div><button class="qgrab" id="qGrab" aria-label="Close"></button>
