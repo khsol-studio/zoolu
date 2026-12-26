@@ -514,7 +514,7 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
 #ctl{position:relative}
 .prep{color:var(--mute);font-weight:700}
 #board{position:relative}
-.prepBox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6b6080;text-align:center;padding:10px}
+.prepBox{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;color:#6b6080;text-align:center;padding:10px;opacity:0;animation:prepIn .2s ease-out .25s forwards}@keyframes prepIn{to{opacity:1}}
 .prepBox b{font-size:17px}
 .prepAni{width:96px;height:96px;animation:prepHop .9s ease-in-out infinite;will-change:transform}.prepAni svg{width:100%;height:100%}
 @keyframes prepHop{0%,100%{transform:translateY(0) scale(1,1)}20%{transform:translateY(0) scale(1.08,.92)}50%{transform:translateY(-16px) scale(.96,1.04)}}
@@ -1131,7 +1131,7 @@ const dStr=n=>new Intl.DateTimeFormat(S.lang==='ar'?'ar-EG':'en-US',{month:'shor
 function titleFor(){return G.mode==='level'?t('level',{n:G.lv}):G.mode==='daily'?(G.seed===today()?t('dailyT'):t('dailyOf',{d:dStr(G.seed)})):G.mode==='chal'?(G.grp?(G.grp.sid?t('rTitle',{n:G.grp.seq})+' · '+(G.grp.idx+1)+'/'+G.grp.k:t('gTitle',{g:G.grp.gname})):t('chalT',{f:G.ch&&G.ch.name||t('friend')})):t('quickT',{n:G.n})}
 function renderDiff(){const d=DIFF[G.grade];{const f=$('gFin');if(f){const on=G.mode==='level'&&isBoss(G.lv);f.hidden=!on;f.textContent=on?'🏆 '+t('finW'):''}}$('diff').style.setProperty('--dc',d.c);$('diff').innerHTML=`${t(d.k)} <small>${G.n}×${G.n}</small>`}
 function startGame(mode,lv,n,seed,fresh,init){closeHint();$('gSkip').hidden=!(S.dev&&mode==='level');if(mode==='level'||mode==='daily')dykOpen();$('board').innerHTML=`<div class="prepBox"><div class="prepAni"><svg><use href="#${S.piece}"/></svg></div><b>${t('prepN',{n})}</b><i class="dots"><span></span><span></span><span></span></i></div>`;dykBusy(true);show('game');$('hearts').innerHTML='';$('trk').innerHTML='';$('diff').textContent='';$('quote').textContent='';$('tm').textContent='0:00';
- let bTry=0;const build=()=>{if(mode==='level'&&seed==null)seed=levelSeed(lv);{const pk=n+':'+seed;if(!MPC.has(pk)&&!bTry++&&(PRE.has(pk)||pzWorker())){preBuild(n,seed).then(build);return}}const P=makePuzzle(n,seed),key=gKey(mode,lv,seed,n);
+ let bTry=0;const build=()=>{if(mode==='level'&&seed==null)seed=levelSeed(lv);{const pk=n+':'+seed;if(!MPC.has(pk)&&!bTry++&&(PRE.has(pk)||(n>=9&&pzWorker()))){preBuild(n,seed).then(build);return}}const P=makePuzzle(n,seed),key=gKey(mode,lv,seed,n);
   G={mode,lv,n,seed,key,P,marks:new Array(n*n).fill(0),undo:[],t:0,lives:LIVES,hints:0,mist:0,done:false,par:PAR[n],found:0,relaxed:S.relaxed,ch:mode==='chal'?CH:null};if(mode==='chal'&&PENDGB){G.grp=PENDGB;PENDGB=null}
   G.grade=gradePuzzle();
   const sv=S.saves[key];let restored=false;if(!fresh&&sv&&sv.seed===seed&&sv.n===n&&sv.marks.length===n*n&&sv.lives>0){restored=true;Object.assign(G,{keep:sv.keep,marks:sv.marks.slice(),t:sv.t,lives:sv.lives,hints:sv.hints,mist:sv.mist||0,relaxed:!!sv.relaxed,ch:sv.ch||G.ch,gift:sv.gift,cats:sv.cats||0})}
@@ -1703,15 +1703,15 @@ function pdRender(){const p=PD.p,r=PD.c[p];$('pdTab').querySelectorAll('[data-pd
  else{L.push('<div class="lb">'+top.map(x=>pdRow(x,fr)).join('')+'</div>');if(me&&!top.some(x=>x.me))L.push(`<div class="pdsep">···</div><div class="lb">${pdRow(Object.assign({me:true,id:AUTH&&AUTH.uid,piece:S.piece},me),fr)}</div>`)}
  if(me&&r.below&&r.below.gap<=150)L.push(`<div class="pdnudge">🔔 <span style="flex:1">${esc(t('pdNudge',{n:pName(r.below),g:r.below.gap}))}</span></div>`);
  $('pdBody').innerHTML=L.join('')}
-async function pdLoad(p){if(p==='notes'){await notesLoad();return}try{try{await cloudPush()}catch(e){}const r=await gRpc('pet_parade',{p_period:p,p_limit:50});PD.c[p]=r||{top:[]};if(p==='friends')pdSnap(r)}catch(e){PD.c[p]={err:gErrTx(e)}}if(PD.p===p&&$('parade').classList.contains('on'))pdRender()}
-function openParade(p){if(typeof p==='string')PD.p=p;show('parade');pdRender();pdLoad(PD.p);haptic('light')}
+async function pdLoad(p){if(p==='notes'){await notesLoad();return}try{try{await cloudPush()}catch(e){}const r=await gRpc('pet_parade',{p_period:p,p_limit:50});PD.c[p]=r||{top:[]};try{localStorage.setItem('zoolu.pd.'+p,JSON.stringify(PD.c[p]))}catch(e){}if(p==='friends')pdSnap(r)}catch(e){PD.c[p]={err:gErrTx(e)}}if(PD.p===p&&$('parade').classList.contains('on'))pdRender()}
+function openParade(p){if(typeof p==='string')PD.p=p;['friends','week','all'].forEach(k=>{if(!PD.c[k])try{const v=JSON.parse(localStorage.getItem('zoolu.pd.'+k)||'null');if(v&&!v.err)PD.c[k]=v}catch(e){}});show('parade');pdRender();pdLoad(PD.p);haptic('light')}
 function pdSnap(r){try{if(!r||!r.me)return;const above=(r.top||[]).filter(x=>x.pts>r.me.pts).map(x=>x.id);localStorage.setItem('zoolu.pdabove',JSON.stringify({a:above,t:Date.now()}))}catch(e){}}
 async function pdCheckPassed(){try{if(!AUTH||!navigator.onLine)return;const last=JSON.parse(localStorage.getItem('zoolu.pdabove')||'null');const ck=+localStorage.getItem('zoolu.pdck')||0;if(Date.now()-ck<20*6e4)return;localStorage.setItem('zoolu.pdck',Date.now());
  const r=await gRpc('pet_parade',{p_period:'friends',p_limit:50});if(!r||!r.me){return}PD.c.friends=r;
  if(last){const was=new Set(last.a||[]);const passer=(r.top||[]).find(x=>!x.me&&x.pts>r.me.pts&&!was.has(x.id));if(passer){const el=$('hNote');el.textContent=t('pdPassed',{n:pName(passer)});el.hidden=false}}
  pdSnap(r)}catch(e){}}
 $('bParade').onclick=()=>openParade();$('pdBack').onclick=()=>show('home');
-$('pdTab').onclick=e=>{const b=e.target.closest('[data-pd]');if(!b||b.dataset.pd===PD.p)return;PD.p=b.dataset.pd;pdRender();pdLoad(PD.p);haptic('light')};
+$('pdTab').onclick=e=>{const b=e.target.closest('[data-pd]');if(!b||b.dataset.pd===PD.p)return;PD.p=b.dataset.pd;if(!PD.c[PD.p])try{const v=JSON.parse(localStorage.getItem('zoolu.pd.'+PD.p)||'null');if(v&&!v.err)PD.c[PD.p]=v}catch(e){}pdRender();pdLoad(PD.p);haptic('light')};
 $('pdBody').onclick=async e=>{if(e.target.closest('#pdNmB')){openNameDlg();haptic('light')}if(e.target.closest('#pdGrp'))openGroups();
  const rf=e.target.closest('[data-rf]');if(rf){frRowAct(rf.dataset.rf,rf.dataset.fn);return}
  const af=e.target.closest('[data-af]');if(af){const id=af.dataset.af,nm=af.dataset.fn;af.disabled=true;try{await gRpc('add_friend_id',{p_id:id});af.outerHTML=`<span class="fa ok" aria-label="${esc(t('frIs'))}">${FIC.check}</span>`;toast(t('frAdded',{n:nm}));haptic('success');Object.keys(PD.c).forEach(k=>{if(k!==PD.p)delete PD.c[k]});const it=(PD.c[PD.p]&&PD.c[PD.p].top||[]).find(x=>x.id===id);if(it)it.friend=true}catch(er){af.disabled=false;toast(frErrTx(er),true)}return}
@@ -1857,7 +1857,7 @@ async function start(data){try{let raw=null;if(N&&N.store)try{raw=await N.store.
  if(data&&data.S)S=Object.assign(structuredClone(S0),data.S);
  if(S.gv!==2){S.saves={};S.gv=2;save()}S.saves=S.saves||{};for(const k of ['Q','C']){const v=S.saves[k];if(v){delete S.saves[k];S.saves[k==='Q'?'Q'+v.n:'C'+v.n+'-'+v.seed]=v;save()}}
  if(S.piece==='bear'){S.piece='duck';save()}if(!PIECES.includes(S.piece))S.piece='cat';if(S.mark!=='x'){S.mark='x';save()}if(!S.ax0){S.autoX=false;S.ax0=1;save()}if(!S.stk){S.stk={last:S.daily.last||0,n:S.daily.streak||0};save()}if(!S.lv3){for(const k of Object.keys(S.saves))if(k[0]==='L')delete S.saves[k];S.lv3=1;save()}for(const k of Object.keys(S.saves))if(k[0]==='L'&&k!=='L'+S.lv){delete S.saves[k];save()}S.saves=S.saves||{};
- applyTheme();applyLang();renderHome();musSync();setTimeout(()=>{try{preBuild(sizeFor(S.lv),levelSeed(S.lv)).then(()=>preBuild(8,today()))}catch(e){}},1500);{const ar=authParams(location.href);if(ar){history.replaceState(null,'',location.pathname);setTimeout(()=>authReturn(ar),300)}else setTimeout(cloudPull,1500)}loadProv();setTimeout(()=>gBadge(true),3500);window.addEventListener('wg-url',e=>appLink(e.detail));document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});if(!S.tut)openTut();else if(LCODE)setTimeout(linkJoin,900);else if(GCODE)setTimeout(gLinkJoin,700);
+ applyTheme();applyLang();renderHome();musSync();setTimeout(()=>{try{pzWorker();preBuild(sizeFor(S.lv),levelSeed(S.lv)).then(()=>preBuild(8,today()))}catch(e){}},1500);{const ar=authParams(location.href);if(ar){history.replaceState(null,'',location.pathname);setTimeout(()=>authReturn(ar),300)}else setTimeout(cloudPull,1500)}loadProv();setTimeout(()=>gBadge(true),3500);window.addEventListener('wg-url',e=>appLink(e.detail));document.addEventListener('visibilitychange',()=>{if(document.hidden)cloudPush()});if(!S.tut)openTut();else if(LCODE)setTimeout(linkJoin,900);else if(GCODE)setTimeout(gLinkJoin,700);
  if(N&&N.iap&&N.iap.onOwned)N.iap.onOwned(()=>{S.noAds=true;save()});
  const c=data&&data.cur;if(c&&S.saves[c])startGame(S.saves[c].mode,S.saves[c].lv,S.saves[c].n,S.saves[c].seed)}
 function bootPrep(){const t0=performance.now();try{if(S&&S.tut){const lv=S.lv||1,n=sizeFor(lv);makePuzzle(n,levelSeed(lv))}}catch(e){}
