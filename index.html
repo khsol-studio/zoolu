@@ -75,7 +75,7 @@
 .gclr{border:0;background:var(--panel);color:var(--bad);font:inherit;font-weight:800;font-size:13px;border-radius:999px;padding:6px 12px;cursor:pointer}
 .gzs{font-size:13px;font-weight:800;color:var(--mute);padding:2px 4px 0}
 .gtools.g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-#parade{gap:10px}.pdtab{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}.pdtab button{font-size:12.5px;padding-inline:2px}.top .pdadd{width:38px;height:38px;font-size:22px;border-radius:12px;font-weight:800}#pdTab{grid-template-columns:repeat(4,minmax(0,1fr))!important}.pdend{margin:-4px 4px 0;text-align:end;font-size:12px;font-weight:800;color:var(--mute);min-height:0}.pdend:empty{display:none}
+#parade{gap:10px}.pdtab{grid-template-columns:repeat(4,minmax(0,1fr));margin-top:4px}.pdtab button{font-size:12.5px;padding-inline:2px}.top .pdadd{width:38px;height:38px;font-size:22px;border-radius:12px;font-weight:800}#pdTab{grid-template-columns:repeat(3,minmax(0,1fr))!important}.pdend{margin:-4px 4px 0;text-align:end;font-size:12px;font-weight:800;color:var(--mute);min-height:0}.pdend:empty{display:none}
 .pdme{background:#3a2412;color:#fff;border-radius:20px;padding:12px 14px;display:grid;gap:8px}[data-theme=dark] .pdme{background:#4a3424}
 .pdme .r1{display:flex;align-items:center;gap:10px}.pdme .r1 .tx{flex:1;min-width:0}.pdme small{font-size:12px;opacity:.75;font-weight:700;display:block}.pdme b{font-size:20px;font-weight:800}
 .pdme .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}.pdme .bar i{display:block;height:100%;background:var(--acc);border-radius:4px}
@@ -314,7 +314,7 @@ ul.hl{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:start}u
 
 <section id="parade" class="scr">
  <div class="top"><button class="ib" id="pdBack" aria-label="Back">‹</button><h2 data-t="pdT">🐾 Zoolu Dash</h2><button class="ib pdadd" id="pdAdd" aria-label="Add friend">＋</button><span class="tico"><button class="ib" data-qa="set" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
- <div class="qth pdtab" id="pdTab"><button data-pd="friends" aria-pressed="true" data-t="pdFr">Friends</button><button data-pd="week" aria-pressed="false" data-t="pdWeek">This week</button><button data-pd="all" aria-pressed="false" data-t="pdAll">All time</button><button data-pd="notes" aria-pressed="false" data-t="pdNotes">Notes</button></div>
+ <div class="qth pdtab" id="pdTab"><button data-pd="friends" aria-pressed="true" data-t="pdFr">Friends</button><button data-pd="week" aria-pressed="false" data-t="pdWeek">This week</button><button data-pd="all" aria-pressed="false" data-t="pdAll">All time</button></div>
  <p class="pdend" id="pdEnd"></p>
  <div id="pdBody"></div>
 </section>
