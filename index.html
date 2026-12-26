@@ -91,6 +91,7 @@
 .lbring .rg{animation:lbSpin 24s linear infinite;transform-origin:50px 50px}@keyframes lbSpin{to{transform:rotate(360deg)}}
 .lblanes{flex:none;width:100%;max-width:420px;margin:0 auto 8px;height:124px}.lblanes svg{width:100%;height:100%;overflow:visible}
 .run{animation:lbBob 1.1s ease-in-out infinite}.run.b{animation-delay:-.3s}.run.c{animation-delay:-.6s}.run.d{animation-delay:-.85s}@keyframes lbBob{50%{transform:translateY(-3px)}}
+.hmain{position:relative}.lbv{position:absolute;z-index:2;width:60px;border:0;background:none;padding:0;cursor:pointer;color:var(--ink);font:inherit}.lbv[hidden]{display:none}.lbv .lbtrack{width:100%;height:100%}.lbv b{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);font-size:12px;font-weight:900;white-space:nowrap;background:color-mix(in srgb,#ffc65c 30%,var(--panel));border-radius:999px;padding:2px 9px}
 .lbstrip{flex:none;align-self:center;width:min(100%,340px);border:0;cursor:pointer;font:inherit;color:var(--ink);background:color-mix(in srgb,#ffc65c 26%,var(--panel));border-radius:18px;padding:4px 12px 6px;display:flex;flex-direction:column;align-items:center;gap:0;margin-bottom:4px}
 .lbstrip small{font-size:13px;font-weight:800;color:color-mix(in srgb,var(--ink) 80%,#b06a00)}.lbtrack{display:block;width:100%;height:46px}.lbtrack svg{width:100%;height:100%;overflow:visible}
 @media (prefers-reduced-motion:reduce){.run,.lbring .rg{animation:none}}
@@ -222,7 +223,7 @@ h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
   <button class="ib mbtn" id="bMus" hidden aria-label="Music" aria-pressed="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/><path class="sl" d="M3 3l18 18"/></svg></button><button class="ib" id="bHow" aria-label="How to play">?</button>
   <button class="ib" id="bSet" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></div>
  <div class="hmain">
- <button class="lbstrip" id="hRace" aria-label="Leaderboard"><span class="lbtrack" id="hTrack"></span><small id="hRaceT"></small></button>
+ <button class="lbv" id="hRace" aria-label="Leaderboard" hidden><span class="lbtrack" id="hTrack"></span><b id="hRk"></b></button>
  <div class="hname" id="hName"><button class="hnm" id="hNm"></button><p class="hgr" id="hGr"></p><span class="hmood" id="hMood"></span><button class="hnote" id="hNote" hidden></button></div>
  <div class="mini" id="mini"></div>
  <h1 data-t="title">Zoolu</h1>
@@ -328,7 +329,6 @@ ul.hl{list-style:none;margin:0;padding:0;display:grid;gap:8px;text-align:start}u
 
 <section id="parade" class="scr">
  <div class="top"><button class="ib" id="pdBack" aria-label="Back">‹</button><h2 class="lbh"><span class="lbring" id="pdRing"></span><span data-t="pdT">Leaderboard</span></h2><button class="ib pdadd" id="pdAdd" aria-label="Add friend">＋</button><span class="tico"><button class="ib" data-qa="set" aria-label="Settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button></span></div>
- <div class="lblanes" id="pdLanes" aria-hidden="true"></div>
  <div class="qth pdtab" id="pdTab"><button data-pd="friends" aria-pressed="true" data-t="pdFr">Friends</button><button data-pd="week" aria-pressed="false" data-t="pdWeek">This week</button><button data-pd="all" aria-pressed="false" data-t="pdAll">All time</button></div>
  <p class="pdend" id="pdEnd"></p>
  <div id="pdBody"></div>
@@ -972,11 +972,11 @@ function renderHome(){$('bBomb').hidden=!S.bb;try{lbStrip()}catch(e){}renderHPic
  $('sizes').innerHTML=[5,6,7,8,9,10].map(n=>{const q=isProg(S.saves['Q'+n]);return`<button class="btn${q?' prog':''}" data-n="${n}">${n}×${n}${q?`<small>${t('inProgS')}</small>`:''}</button>`}).join('');
  renderUnf();
  const ds=S.saves['D'+today()];if(isProg(ds)&&!S.dd[today()])$('dInfo').textContent=t('inProgS');
-  renderMini();fitHome()}
+  renderMini();fitHome();lbPlace()}
 function fitHome(){const h=$('home');if(!h||!h.classList.contains('on')||h.classList.contains('qopen'))return;const hm=h.querySelector('.hmain'),m=$('mini');if(!hm||!m)return;h.classList.remove('tight','tight2','tight3');
  const free=()=>{const cs=getComputedStyle(hm),gap=parseFloat(cs.rowGap)||0,kids=[...hm.children].filter(e=>e.offsetParent!==null);let used=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+gap*(kids.length-1);kids.forEach(e=>{if(e!==m)used+=e.offsetHeight});return hm.clientHeight-used-12-6};
  for(const c of['tight','tight2','tight3']){if(free()>=120)break;h.classList.add(c)}
- const sz=Math.round(Math.max(110,Math.min(200,window.innerWidth*0.55,free())));m.style.width=m.style.height=sz+'px'}
+ const sz=Math.round(Math.max(110,Math.min(200,window.innerWidth*0.55,free())));m.style.width=m.style.height=sz+'px';setTimeout(lbPlace,0)}
 try{document.fonts.ready.then(()=>fitHome())}catch(e){}
 window.addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fitHome,150)});
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -1719,7 +1719,7 @@ const FIC={plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stro
 function pdAct(x,fr){if(x.me)return '';if(fr)return `<button class="fa rm" data-rf="${esc(x.id)}" data-fn="${esc(pName(x))}" aria-label="${esc(t('frRem'))}">${FIC.minus}</button>`;return x.friend?`<span class="fa ok" title="${esc(t('frIs'))}" aria-label="${esc(t('frIs'))}">${FIC.check}</span>`:`<button class="fa add" data-af="${esc(x.id)}" data-fn="${esc(pName(x))}" aria-label="${esc(t('frAddX',{n:pName(x)}))}">${FIC.plus}</button>`}
 function pdRow(x,fr){const sub=[t('pdLv',{n:x.level||1})];if(fr&&!x.me&&x.seen)sub.push(pdAgo(x.seen));return `<div class="pdr${x.me?' me':''}"><span class="rk${x.rank<=3?' md':''}">${pdMedal(x.rank)}</span>${pdAv(x)}<span class="tx"><b>${esc(pName(x))}${x.me?` (${t('gYou')})`:''}${(x.streak||0)>=3?`<span class="fire">🔥 ${x.streak}</span>`:''}</b><small>${esc(sub.join(' · '))}</small></span><span class="pt">${(x.pts||0).toLocaleString()}${pdMv(x.move)}</span>${x.me?'<span class="fa sp"></span>':pdAct(x,fr)}</div>`}
 function pdLeft(ts){const ms=new Date(ts)-Date.now();if(!(ms>0))return '';const d=Math.floor(ms/864e5),h=Math.floor(ms%864e5/36e5),m=Math.floor(ms%36e5/6e4);return d?t('pdD',{d,h}):h?t('pdH',{h,m}):t('pdM',{m})}
-function pdRender(){const p=PD.p,r=PD.c[p];lbLanes();$('pdTab').querySelectorAll('[data-pd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pd===p));if(p==='notes'){$('pdEnd').textContent='';notesRender();return}
+function pdRender(){const p=PD.p,r=PD.c[p];$('pdTab').querySelectorAll('[data-pd]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.pd===p));if(p==='notes'){$('pdEnd').textContent='';notesRender();return}
  $('pdEnd').textContent=r&&!r.err&&p!=='all'&&pdLeft(r.resets_at)?t('pdEnds',{x:pdLeft(r.resets_at)}):'';
  if(!r){$('pdBody').innerHTML=`<p class="gmsg">${t('gLoad')}</p>`;return}
  if(r.err){$('pdBody').innerHTML=`<p class="gmsg">${esc(r.err)}</p>`;return}
@@ -1754,18 +1754,17 @@ function lbSpread(xs,gap,lo,hi){const o=xs.map((x,i)=>({x,i})).sort((a,b)=>a.x-b
 const lbY=(x,y0,a,w)=>y0+a*Math.sin(x/w*Math.PI);
 function lbWave(x0,x1,y0,a,w){let d='';for(let x=x0;x<=x1;x+=4)d+=(x===x0?'M':'L')+x+' '+lbY(x,y0,a,w).toFixed(1);return d}
 function lbRunners(){let r=PD.c.friends;if(!r)try{r=JSON.parse(localStorage.getItem('zoolu.pd.friends')||'null')}catch(e){}return r&&!r.err?r:null}
-function lbStrip(){const el=$('hTrack');if(!el)return;const r=lbRunners(),top=(r&&r.top)||[],i=top.findIndex(x=>x.me);let R=[],txt;
- if(i<0||top.length<2){R=[{piece:S.piece,me:1,f:.08}];txt=t('lbS0')}
- else{const lo=Math.max(0,Math.min(i-1,top.length-3)),pick=top.slice(lo,lo+3),mx=Math.max(...pick.map(x=>x.pts||0)),mn=Math.min(...pick.map(x=>x.pts||0));R=pick.map(x=>({piece:pdPc(x.me?{piece:S.piece}:x),me:x.me,f:mx===mn?.5:.12+.74*((x.pts||0)-mn)/(mx-mn)}));
-  const me=top[i];txt=i>0?t('lbS1',{r:me.rank||i+1,g:((top[i-1].pts||0)-(me.pts||0)).toLocaleString(),n:pName(top[i-1])}):t('lbS2',{g:((me.pts||0)-(top[1].pts||0)).toLocaleString(),n:pName(top[1])})}
- const W=300,y0=26,a=6,w=40;R.sort((p,q)=>p.me-q.me);const XS=lbSpread(R.map(q=>16+q.f*246),34,18,262);
- el.innerHTML=`<svg viewBox="0 0 ${W} 48"><path d="${lbWave(8,268,y0,a,w)}" fill="none" stroke="#ffcf73" stroke-width="7" stroke-linecap="round"/><path d="${lbWave(8,268,y0,a,w)}" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 7" opacity=".8"/>${R.map((q,k)=>{const x=XS[k];return `<g class="run ${'abc'[k]}">${lbAni(q.piece,x,lbY(x,y0,a,w)-2,q.me?16:13,q.me)}</g>`}).join('')}${lbCup(286,26,1.15)}</svg>`;
- $('hRaceT').textContent=txt}
-function lbLanes(){const el=$('pdLanes');if(!el)return;const r=PD.c[PD.p],top=(r&&!r.err&&r.top)||[];const kinds=['cat','dog','bunny','duck'];let L;
- if(top.length){const pk=top.slice(0,4),mx=Math.max(1,...pk.map(x=>x.pts||0));L=pk.map(x=>({piece:pdPc(x.me?{piece:S.piece}:x),me:x.me,f:.15+.75*(x.pts||0)/mx}))}
- else L=kinds.map((pc,i)=>({piece:pc,f:[.7,.5,.82,.35][i]}));
- const cols=['#ffd8b8','#d6e9c0','#cfe2f6','#fbe0a8'];
- el.innerHTML=`<svg viewBox="0 0 340 124">${L.map((q,i)=>{const y0=18+i*29,x=Math.round(22+q.f*250);return `<path d="${lbWave(10,290,y0,4,34)}" fill="none" stroke="${cols[i]}" stroke-width="11" stroke-linecap="round"/><g class="run ${'abcd'[i]}">${lbAni(q.piece,x,lbY(x,y0,4,34)-1,q.me?15:13,q.me)}</g>`}).join('')}${lbCup(316,64,1.9)}</svg>`}
+function lbStrip(){const el=$('hTrack'),bt=$('hRace');if(!el||bt.hidden)return;const r=lbRunners(),top=(r&&r.top)||[],i=top.findIndex(x=>x.me);let R=[],txt,rk='🏁';
+ if(i<0||top.length<2){R=[{piece:S.piece,me:1,f:0}];txt=t('lbS0')}
+ else{const lo=Math.max(0,Math.min(i-1,top.length-3)),pick=top.slice(lo,lo+3),mx=Math.max(...pick.map(x=>x.pts||0)),mn=Math.min(...pick.map(x=>x.pts||0));R=pick.map(x=>({piece:pdPc(x.me?{piece:S.piece}:x),me:x.me,f:mx===mn?.5:.05+.85*((x.pts||0)-mn)/(mx-mn)}));
+  const me=top[i];rk='#'+(me.rank||i+1);txt=i>0?t('lbS1',{r:me.rank||i+1,g:((top[i-1].pts||0)-(me.pts||0)).toLocaleString(),n:pName(top[i-1])}):t('lbS2',{g:((me.pts||0)-(top[1].pts||0)).toLocaleString(),n:pName(top[1])})}
+ const W=60,H=Math.max(120,bt.clientHeight||200),bot=H-14,tp=50,L=bot-tp,xw=y=>30+7*Math.sin(y/30*Math.PI);
+ let d='';for(let y=bot;y>=tp-6;y-=4)d+=(y===bot?'M':'L')+xw(y).toFixed(1)+' '+y;
+ R.sort((p,q)=>(p.me?1:0)-(q.me?1:0));const sc=Math.max(.8,Math.min(1,H/210)),DS=lbSpread(R.map(q=>14+q.f*(L-28)),Math.round(36*sc),12,L-16);
+ el.innerHTML=`<svg viewBox="0 0 ${W} ${H}"><path d="${d}" fill="none" stroke="#ffcf73" stroke-width="9" stroke-linecap="round"/><path d="${d}" fill="none" stroke="#fff" stroke-width="1.6" stroke-dasharray="3 8" opacity=".85"/>${R.map((q,k)=>{const y=bot-DS[k];return `<g class="run ${'abc'[k]}">${lbAni(q.piece,xw(y),y,(q.me?15:12)*sc,q.me)}</g>`}).join('')}${lbCup(30,22,1.45)}</svg>`;
+ $('hRk').textContent=rk;bt.setAttribute('aria-label',t('pdT')+': '+txt);bt.title=txt}
+function lbPlace(){const b=$('hRace'),m=$('mini');if(!b||!m||!$('home').classList.contains('on'))return;const hm=b.parentElement,Rm=m.getBoundingClientRect(),P=hm.getBoundingClientRect(),h1=$('home').querySelector('h1').getBoundingClientRect();const left=Rm.left-P.left,w=Math.min(60,left-8);
+ if(w<46||$('home').classList.contains('qopen')){b.hidden=true;return}b.hidden=false;const tp=Math.round(Rm.top-P.top-6),bt=Math.round(Math.max(Rm.bottom,h1.bottom-24)-P.top);b.style.width=w+'px';b.style.left=Math.round((left-w)/2)+'px';b.style.top=tp+'px';b.style.height=(bt-tp)+'px';lbStrip()}
 $('hRace').onclick=()=>openParade('friends');
 $('pdRing').innerHTML=lbRingSvg(false);$('bRing').innerHTML=lbRingSvg(true);
 $('bParade').onclick=()=>openParade();$('pdBack').onclick=()=>show('home');
