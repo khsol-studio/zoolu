@@ -987,7 +987,7 @@ function snowTick(){const want=xmasOn()&&!matchMedia('(prefers-reduced-motion: r
 function xmasOffer(){try{const y=new Date().getFullYear()+(new Date().getMonth()===0?-1:0);if(!xmasSeason()||S.xmas!=null||S.xmasAsk2===y||!S.tut)return;
  if(!$('home').classList.contains('on')||document.querySelector('.ov.on')){clearTimeout(window.__xo);window.__xo=setTimeout(xmasOffer,2500);return}
  S.xmasAsk2=y;save();ask(t('xmasAsk'),t('xmasYes'),()=>{S.xmas=true;save();applyXmas();renderHome()},t('xmasNo'));$('cfmNo').addEventListener('click',()=>{if(S.xmas==null){S.xmas=false;save()}},{once:true})}catch(e){}}
-const ANIV=1,ANIM={cat:1,dog:1,bunny:1,duck:1},ANIL={cat:1,dog:1,bunny:1},aniUrl=(p,k)=>'anim/'+p+'-'+k+'.webp?v='+ANIV;
+const ANIV=1,ANIM={},ANIL={},aniUrl=(p,k)=>'anim/'+p+'-'+k+'.webp?v='+ANIV;
 function aniShow(id,k,sk){const b=$(id),p=S.piece,svg=xAni(ANI[p+sk]||''),has=(k==='win'?ANIM:ANIL)[p];if(!has){b.innerHTML=svg;return}
  const im=new Image();im.className='aniImg';im.alt='';im.decoding='async';im.onerror=()=>{b.innerHTML=svg};im.src=aniUrl(p,k);b.innerHTML='';b.append(im)}
 function winAni(){aniShow('wAni','win','-happy')}
