@@ -255,7 +255,7 @@ h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
  <div class="menu">
   <button class="btn main" id="bCont"><span class="cw"><span id="cT">Level 1</span><span id="cCh"></span></span><small id="cLv"></small></button>
   <button class="btn bomb" id="bBomb" hidden><span data-t="bbT">❤️‍🔥 BOMBOM Heart</span><small data-t="bbS">Expert · 1 heart · big reward</small></button>
-   <div class="split"><button class="btn" id="bDaily"><span data-t="daily">Daily puzzle</span><small id="dInfo"></small></button><button class="btn ib2" id="bArch" aria-label="Past puzzles"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
+   <div class="split"><button class="btn" id="bDaily"><span data-t="daily">Daily puzzle</span><small id="dInfo"></small></button><button class="btn ib2" id="bArch" aria-label="Past puzzles" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg></button></div>
   <button class="btn" id="bLevels" hidden><span data-t="levels">All levels</span><small id="lInfo"></small></button>
   <div class="split"><button class="btn" id="bChal"><span data-t="frBtn">👥 Friends</span><small id="qInfo" data-t="frBtnS">groups · rounds</small></button><button class="btn ib2" id="bParade" aria-label="Leaderboard" hidden><span class="lbring sm" id="bRing"></span></button></div>
  </div>
@@ -1019,7 +1019,8 @@ const isProg=v=>!!(v&&v.lives>0&&v.marks&&(v.keep||v.marks.some((x,i)=>x&&i!==v.
 let delK=null;$('unf').onclick=e=>{const d=e.target.closest('[data-del]');if(d){delK=d.dataset.del;$('delDlg').classList.add('on');return}const b=e.target.closest('[data-k]');if(!b)return;const v=S.saves[b.dataset.k];if(!v)return;if(v.mode==='chal')CH=v.ch;startGame(v.mode,v.lv,v.n,v.seed)};
 function renderHPick(){const h=$('hPick');if(!h)return;h.innerHTML=`<span>${t('playWith')}:</span>`+PIECES.map(p=>`<button class="pc" data-p="${p}" aria-pressed="${p===S.piece}" aria-label="${PN[S.lang][p][0]}"><svg><use href="#${p}"/></svg></button>`).join('')}
 $('bBomb').onclick=()=>bombStart();
-function renderHome(){$('bBomb').hidden=true;try{lbStrip()}catch(e){}renderHPick();renderName();$('hPtsN').textContent=S.pts.toLocaleString('en-US');{const sv=S.saves['L'+S.lv];$('cT').textContent=t('level',{n:S.lv});$('cCh').textContent=S.lv<=5?t('chWarm',{p:S.lv}):isBoss(S.lv)?t('chBoss',{c:Math.ceil(S.lv/10)}):t('chPos',{c:Math.ceil(S.lv/10),p:(S.lv-1)%10+1});$('cLv').textContent=isProg(sv)?t('contF',{F:progF(sv),N:sv.n}):t('playNow')}
+function dailyTidy(){const td=today();let ch=0;for(const k of Object.keys(S.saves||{}))if(/^D\d{8}$/.test(k)&&+k.slice(1)!==td){delete S.saves[k];ch=1}if(ch)save()}
+function renderHome(){$('bBomb').hidden=true;try{dailyTidy()}catch(e){}try{lbStrip()}catch(e){}renderHPick();renderName();$('hPtsN').textContent=S.pts.toLocaleString('en-US');{const sv=S.saves['L'+S.lv];$('cT').textContent=t('level',{n:S.lv});$('cCh').textContent=S.lv<=5?t('chWarm',{p:S.lv}):isBoss(S.lv)?t('chBoss',{c:Math.ceil(S.lv/10)}):t('chPos',{c:Math.ceil(S.lv/10),p:(S.lv-1)%10+1});$('cLv').textContent=isProg(sv)?t('contF',{F:progF(sv),N:sv.n}):t('playNow')}
  const d=S.daily;$('dInfo').textContent=S.dd[today()]?t('solved'):(()=>{const n=dInfo(today()).n;return n+'×'+n})();  {const k=liveStreak(),played=(S.stk||{}).last===today(),el=$('hStk');$('hStkN').textContent=k;$('hStkL').textContent=t(k===1?'stkDay':'stkDays');el.classList.toggle('off',!k);el.classList.toggle('wait',!!k&&!played);el.title=t(!k?'stkStart':played?'stkDone':'stkKeep')}
  const lp=Object.entries(S.saves).filter(([k,v])=>k[0]==='L'&&k!=='L'+S.lv&&isProg(v)).length;$('lInfo').textContent=lp?t('donePlus',{n:Object.keys(S.stars).length,k:lp}):t('done',{n:Object.keys(S.stars).length});  const dp=Object.entries(S.saves).filter(([k,v])=>k[0]==='D'&&k!=='D'+today()&&isProg(v)).length;$('bArch').dataset.badge=dp||'';  const qp=Object.entries(S.saves).filter(([k,v])=>(k[0]==='Q'||k[0]==='C')&&isProg(v)).length;$('qInfo').textContent=t('frBtnS');
  $('sizes').innerHTML=[5,6,7,8,9,10].map(n=>{const q=isProg(S.saves['Q'+n]);return`<button class="btn${q?' prog':''}" data-n="${n}">${n}×${n}${q?`<small>${t('inProgS')}</small>`:''}</button>`}).join('');
@@ -1942,7 +1943,7 @@ window.addEventListener('wg-back',()=>{const ov=[...document.querySelectorAll('.
 
 /* ---------- menus ---------- */
 $('bCont').onclick=()=>startGame('level',S.lv,sizeFor(S.lv));
-$('bDaily').onclick=()=>startGame('daily',0,8,today());
+$('bDaily').onclick=()=>startGame('daily',0,8,today());if($('aList'))$('aList').onclick=null;
 $('bLevels').onclick=()=>{page=Math.floor((S.lv-1)/30);show('levels')};
 $('bChal').onclick=()=>openGroups();$('cBack').onclick=()=>show('home');
 $('bGrp').onclick=openGroups;$('gsBack').onclick=()=>show('home');$('gvBack').onclick=openGroups;$('gvRef').onclick=()=>{if(GV&&GV.id)openGroup(GV.id)};
