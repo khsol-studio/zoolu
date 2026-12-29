@@ -133,11 +133,12 @@
 @keyframes zpw{0%{opacity:0;transform:translate(-50%,-80%) rotate(var(--rot)) scale(.3)}18%{opacity:.92;transform:translate(-50%,-105%) rotate(var(--rot)) scale(1.12)}32%{transform:translate(-50%,-108%) rotate(var(--rot)) scale(1)}72%{opacity:.88}100%{opacity:0;transform:translate(-50%,-128%) rotate(var(--rot)) scale(1)}}
 @media (prefers-reduced-motion:reduce){.zpw{animation-duration:.6s}}
 #introV{position:fixed;inset:0;z-index:100001;background:#f3eedd;transition:opacity .35s}#introV.xm{background:#86291f}#introV video{display:block;width:100%;height:100%;object-fit:contain}#introV.out{opacity:0;pointer-events:none}
-#boot.xm{background:radial-gradient(circle at 50% 35%,#c8202f,#8e0f1d 60%,#5c0812)}
-#boot.xm .bg4 div{box-shadow:0 0 0 3px #ffd98a,0 8px 18px rgba(0,0,0,.3)}
-#boot.xm .blogo small{color:#ffe9b0}
-#boot.xm .bbar{background:#5c0812;box-shadow:inset 0 2px 3px rgba(0,0,0,.4),0 0 0 3px #ffd98a}
-#boot.xm .bbar i{background:repeating-linear-gradient(-45deg,#fff 0 9px,#e32636 9px 18px);animation:bbarGo 1.9s cubic-bezier(.3,.7,.4,1) forwards,bbarCane .6s linear infinite}
+body #boot.xm{background:radial-gradient(circle at 50% 30%,#2b4a86,#162a55 55%,#0b1633)}
+body #boot.xm::after{content:"";position:absolute;left:-10%;right:-10%;bottom:-40px;height:120px;background:#eef4ff;border-radius:50% 50% 0 0;box-shadow:0 -6px 20px rgba(255,255,255,.25);pointer-events:none}
+body #boot.xm .bg4 div{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 8px 18px rgba(0,0,0,.35)}
+body #boot.xm .blogo small{color:#ffe9b0}
+body #boot.xm .bbar{background:#0e1f45;box-shadow:inset 0 2px 3px rgba(0,0,0,.4),0 0 0 3px #e9c15a,0 0 16px rgba(233,193,90,.45)}
+body #boot.xm .bbar i{background:linear-gradient(90deg,#f6d27a,#ffd23f,#fff2c2,#ffd23f);animation:bbarGo 1.9s cubic-bezier(.3,.7,.4,1) forwards}
 </style>
 <style>
 /* VOICE cozy, playful puzzle game with a cheeky narrator
