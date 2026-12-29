@@ -528,11 +528,11 @@ symbol .ft,symbol .pu,symbol .ey,symbol .mo,.ft,.pu,.ey,.mo{transform-box:fill-b
 .pb b{display:block;color:var(--good);font-size:16px;line-height:1.1;font-weight:800}
 .pb span{display:block;font-size:14px;line-height:1.25;font-weight:600}
 .pb.gold{border-color:var(--acc)}.pb.gold::after{border-color:var(--acc)}.pb.gold b{color:var(--acc2)}
-#pline{position:fixed;left:50%;z-index:4;width:max-content;max-width:calc(100% - 16px);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 14px 6px 8px;border-radius:22px;background:var(--panel);border:2px solid var(--good);box-shadow:0 4px 14px rgba(20,10,30,.14);pointer-events:none;opacity:0;transform:translateX(-50%)}
+#pline{position:fixed;left:50%;z-index:4;width:max-content;max-width:calc(100% - 16px);display:flex;align-items:center;justify-content:center;gap:8px;padding:6px 14px 6px 8px;border-radius:999px;background:var(--panel);border:2px solid var(--good);box-shadow:0 4px 14px rgba(20,10,30,.14);pointer-events:none;opacity:0;transform:translateX(-50%)}
 #pline.on{animation:plIn 2.6s ease-out forwards}
 #pline svg{width:28px;height:28px;flex:none;display:block}
 #pline b{color:var(--good);font-size:15px;font-weight:800;white-space:nowrap;flex:none}
-#pline span{font-size:13.5px;font-weight:600;line-height:1.25;white-space:normal;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;min-width:0}
+#pline span{font-size:13.5px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
 @media (max-width:380px){#pline{padding:4px 12px 4px 6px;gap:6px}#pline svg{width:24px;height:24px}#pline b{font-size:14px}#pline span{font-size:12.5px}}
 #pline.gold{border-color:var(--acc)}#pline.gold b{color:var(--acc2)}
 @keyframes plIn{0%{opacity:0;transform:translate(-50%,6px)}10%{opacity:1;transform:translate(-50%,0)}82%{opacity:1;transform:translate(-50%,0)}100%{opacity:0;transform:translate(-50%,-4px)}}
@@ -974,16 +974,16 @@ const WE={wFast:'😎',wNorm:'🤝',wSlow:'😅'};
 const QT={en:{start:["You think you're smart? This grid has met smarter.","Easy board, they said. Go prove them right.","Every {p} has a spot. Do you have a plan?","Let's see if that brain is more than decoration.","No guessing here. Only logic. Think you can handle that?","Bold of you to start without coffee.","Many heroes have faced this grid. Few were fast."],
  slow:["Take your time. The {q} aren't going anywhere. Neither, apparently, are you.","Still here? The {q} have started napping.","A genius would be done by now. Good thing nobody expected one.","Interesting strategy: staring until the answer gives up.","The timer isn't decoration, you know.","Pro tip: the board doesn't change if you look at it harder."],
  vslow:["At this pace, tomorrow's daily puzzle will arrive first.","Respect. Not for the speed, for the persistence.","The hint button is right there. We won't tell anyone.","Even the {q} are checking the time.","History will remember this level. Mostly for how long it took."],
- great:["Okay, that was clever.","The grid did not see that coming.","Sharp eyes. Annoyingly sharp.","Fine. That one was genuinely smart.","Logic or luck? We'll allow it.","Look at you, reading the board like a book."],
+ great:["Okay, that was clever.","The grid did not see that coming.","Sharp eyes. Annoyingly sharp.","Fine. That was genuinely smart.","Logic or luck? We'll allow it.","Reading the board like a book."],
  good:["Nice. Calm, clean, correct.","Solid move. The {q} approve.","That's how it's done.","Steady hands, steady brain."],
- roll3:["Three in a row. Showing off now?"],roll5:["Five clean finds. Okay, who taught you this?"],think:["Took your time… and nailed it.","Patience pays off.","Slow and deadly. Respect.","All that thinking? Totally worth it.","Big brain moment, right there.","Calm, cool, correct."],fast:["Slow down. You're making the rest of us look bad."],
+ roll3:["Three in a row. Showing off now?"],roll5:["Five clean. Who taught you?"],think:["Took your time… and nailed it.","Patience pays off.","Slow and deadly. Respect.","All that thinking? Worth it.","Big brain moment, right there.","Calm, cool, correct."],fast:["Slow down. You're making us look bad."],
  miss:["Bold move. Wrong, but bold.","Logic called. It would like a word.","Guessing isn't a strategy. It's a hobby.","The {p} respectfully disagrees."]},
 ar:{start:["تظن نفسك ذكيًا؟ هذه الشبكة قابلت من هم أذكى.","قالوا إنها سهلة. أثبت أنهم على حق.","لكل قطعة مكان. فهل لديك خطة؟","لنرَ إن كان هذا العقل أكثر من مجرد زينة.","لا تخمين هنا، منطق فقط. هل تقدر على ذلك؟","جرأة منك أن تبدأ دون قهوة.","مرّ على هذه الشبكة أبطال كثيرون، وقليل منهم كانوا سريعين."],
  slow:["خذ وقتك. {q} لن تهرب… ولا أنت على ما يبدو.","ما زلت هنا؟ {q} بدأت تأخذ قيلولة.","العبقري كان سينتهي الآن. لحسن الحظ لا أحد ينتظر عبقريًا.","استراتيجية مثيرة: التحديق حتى يستسلم الحل.","المؤقت ليس للزينة يا صديقي.","نصيحة: اللوحة لا تتغير إذا حدّقت فيها أكثر."],
  vslow:["بهذه السرعة، سيصل لغز الغد قبل أن تنهي هذا.","احترامي. ليس للسرعة، بل للإصرار.","زر التلميح هناك. لن نخبر أحدًا.","حتى {q} بدأت تنظر إلى الساعة.","سيذكر التاريخ هذا المستوى… غالبًا بسبب مدته."],
- great:["حسنًا، هذه كانت ذكية.","الشبكة لم تتوقع هذه الحركة.","عين حادة… حادة بشكل مزعج.","حسنًا، نعترف: هذه كانت ذكية فعلًا.","منطق أم حظ؟ سنقبلها على أي حال.","انظر إليك، تقرأ اللوحة ككتاب مفتوح."],
+ great:["حسنًا، هذه كانت ذكية.","الشبكة لم تتوقع هذه الحركة.","عين حادة… حادة بشكل مزعج.","نعترف: دي كانت ذكية فعلًا.","منطق أم حظ؟ سنقبلها على أي حال.","بتقرا اللوحة زي الكتاب."],
  good:["جميل. هادئ ونظيف وصحيح.","حركة ثابتة. {q} موافقة.","هكذا تُلعب.","يد ثابتة وعقل ثابت."],
- roll3:["ثلاثة على التوالي. هل بدأت تستعرض؟"],roll5:["خمسة اكتشافات نظيفة. من علّمك هذا؟"],think:["خدت وقتك… وجبتها صح.","الصبر بيجيب نتيجة.","بالراحة بس قاتلة. احترامي.","كل التفكير ده؟ يستاهل.","لحظة عبقرية بجد.","هادي ورايق وصح."],fast:["تمهّل قليلًا، أنت تحرجنا."],
+ roll3:["ثلاثة ورا بعض. بتستعرض؟"],roll5:["خمسة نظاف. مين علّمك؟"],think:["خدت وقتك… وجبتها صح.","الصبر بيجيب نتيجة.","بالراحة بس قاتلة. احترامي.","كل التفكير ده؟ يستاهل.","لحظة عبقرية بجد.","هادي ورايق وصح."],fast:["تمهّل قليلًا، أنت تحرجنا."],
  miss:["حركة جريئة. خاطئة، لكن جريئة.","المنطق اتصل، ويريد التحدث معك.","التخمين ليس استراتيجية، إنه هواية.","القطعة تعترض باحترام."]}};
 
 /* ---------- state ---------- */
@@ -1474,8 +1474,8 @@ function popWord(set){try{const b=$('board');if(!b||!G)return;G.mood=(G.mood||0)
  e.style.left=Math.round(r.left+r.width/2)+'px';e.style.top=Math.round(r.top+6)+'px';e.style.setProperty('--rot',(Math.random()*10-5).toFixed(1)+'deg');document.body.appendChild(e);setTimeout(()=>e.remove(),1050)}catch(x){}}
 function thumb(i,set){const c=$('board').children[i],w=document.querySelector('.wrap');if(!c||!w||!THB[set])return;const r=c.getBoundingClientRect(),wr=w.getBoundingClientRect(),e=document.createElement('div');e.className='thb';e.textContent=THB[set];
  const fs=Math.round(Math.max(26,Math.min(38,r.width*.7)));e.style.cssText=`left:${Math.round(r.left-wr.left+r.width/2)}px;top:${Math.round(r.top-wr.top-fs*.15)}px;font-size:${fs}px`;w.appendChild(e);setTimeout(()=>e.remove(),950)}
-let plTm=null;function praise(i,head,set,gold){joy(i,gold);thumb(i,set);popWord(set);const L=QT[S.lang][set],qk=Math.floor(Math.random()*L.length),q=fill(L[qk])+' '+((QE[set]||[])[qk]||'');
- const el=$('pline'),tk=$('trk');el.className=gold?'gold':'';el.innerHTML=`<svg><use href="#${S.piece}"/></svg><b></b><span></span>`;el.querySelector('b').textContent=t(head);el.querySelector('span').textContent=q.trim();
+let plTm=null;function praise(i,head,set,gold){joy(i,gold);thumb(i,set);const L=QT[S.lang][set],qk=Math.floor(Math.random()*L.length),q=fill(L[qk])+' '+((QE[set]||[])[qk]||'');
+ const el=$('pline'),tk=$('trk');el.className=gold?'gold':'';el.innerHTML=`<svg><use href="#${S.piece}"/></svg><b></b><span></span>`;el.querySelector('b').textContent=t(head);el.querySelector('span').textContent=q.trim();{const sp=el.querySelector('span');let f=13.5;while(sp.scrollWidth>sp.clientWidth+1&&f>11.5){f-=.5;sp.style.fontSize=f+'px'}}
  {const H=el.offsetHeight,tr=tk.getBoundingClientRect(),sb=$('diff').parentNode.getBoundingClientRect(),y=tr.top-H-6;let top=y;if(y<sb.bottom+2){const q=$('quote').parentNode.getBoundingClientRect();top=q.top+(q.height-H)/2}el.style.top=Math.round(top)+'px'};void el.offsetWidth;el.classList.add('on');clearTimeout(plTm);plTm=setTimeout(()=>{el.classList.remove('on')},2700)}
 
 $('board').addEventListener('pointerdown',e=>{if(!G||G.done||pend)return;const i=cellAt(e.clientX,e.clientY);if(i<0)return;e.preventDefault();
