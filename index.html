@@ -139,15 +139,6 @@ body #boot.xm .bg4 div{box-shadow:0 0 0 3px rgba(255,255,255,.9),0 8px 18px rgba
 body #boot.xm .blogo small{color:#ffe9b0}
 body #boot.xm .bbar{background:#0e1f45;box-shadow:inset 0 2px 3px rgba(0,0,0,.4),0 0 0 3px #e9c15a,0 0 16px rgba(233,193,90,.45)}
 body #boot.xm .bbar i{background:linear-gradient(90deg,#f6d27a,#ffd23f,#fff2c2,#ffd23f);animation:bbarGo 1.9s cubic-bezier(.3,.7,.4,1) forwards}
-#introV .ilogo{position:absolute;transform:translate(-50%,-50%) scale(.55);opacity:0;display:flex;flex-direction:column;align-items:center;line-height:1;pointer-events:none;z-index:2}
-#introV .ilogo::before{content:"";position:absolute;left:-26%;right:-26%;top:-40%;bottom:-55%;border-radius:50%;background:radial-gradient(closest-side,rgba(250,244,230,.97) 55%,rgba(250,244,230,0));z-index:-1}
-#introV.xm .ilogo::before{bottom:-75%;background:radial-gradient(closest-side,rgba(20,38,80,.97) 60%,rgba(20,38,80,0))}
-#introV .ilogo b{font-weight:900;letter-spacing:.06em;color:#ff8a3d;-webkit-text-stroke:.07em #5a2a12;paint-order:stroke fill;text-shadow:0 .08em 0 rgba(90,42,18,.25)}
-#introV .ilogo small{margin-top:.25em;font-size:.26em;font-weight:800;letter-spacing:.3em;color:#5a2a12}
-#introV.xm .ilogo small{color:#ffe9b0}
-#introV.xm .ilogo b{text-shadow:0 .08em 0 rgba(0,0,0,.3),0 0 .35em rgba(255,220,140,.45)}
-#introV .ilogo.on{animation:ilg .55s cubic-bezier(.2,1.5,.4,1) forwards}
-@keyframes ilg{0%{opacity:0;transform:translate(-50%,-50%) scale(.55)}60%{opacity:1;transform:translate(-50%,-50%) scale(1.08)}100%{opacity:1;transform:translate(-50%,-50%) scale(1)}}
 </style>
 <style>
 /* VOICE cozy, playful puzzle game with a cheeky narrator
@@ -181,12 +172,8 @@ h1,h2{line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:800}
 if(j&&j.intro===false)return;var xm=((m===12&&dd>=15)||(m===1&&dd<=6))&&!(j&&j.xmas===false);
 var w=document.getElementById('introV'),v=document.getElementById('introVid');w.className=xm?'xm':'';v.src=xm?'intro-xmas.mp4':'intro.mp4';w.hidden=false;
 var done=false,ended=false;function close(){if(done)return;done=true;w.classList.add('out');try{v.pause()}catch(e){}setTimeout(function(){w.remove()},380)}
-var lg=document.createElement('div');lg.className='ilogo';lg.innerHTML='<b>ZOOLU</b><small>THE PET GRID</small>';w.appendChild(lg);
-function place(){var W=w.clientWidth,H=w.clientHeight,vw=v.videoWidth||1080,vh=v.videoHeight||1920,k=Math.min(W/vw,H/vh),dw=vw*k,dh=vh*k,l=(W-dw)/2,t=(H-dh)/2;lg.style.left=(l+dw*.5)+'px';lg.style.top=(t+dh*(xm?.334:.297))+'px';lg.style.fontSize=(dw*.135)+'px'}
-v.addEventListener('loadedmetadata',place);window.addEventListener('resize',place);place();
-(function tick(){if(done)return;if(v.currentTime>=2.1){place();lg.classList.add('on');return}requestAnimationFrame(tick)})();
 window.__introCheck=function(){if(ended&&window.__gameReady)close()};window.__introOpen=function(){return !done};
-v.addEventListener('ended',function(){setTimeout(function(){ended=true;window.__introCheck()},450)});v.addEventListener('error',close);
+v.addEventListener('ended',function(){ended=true;window.__introCheck()});v.addEventListener('error',close);
 w.addEventListener('pointerdown',close);setTimeout(close,7000);
 try{if(navigator.audioSession)navigator.audioSession.type='ambient'}catch(e){}/* like the game sounds: respect the silent switch, don't stop the player's music */var p;v.muted=!!(j&&(j.sound===false));try{p=v.play()}catch(e){}
 if(p&&p.catch)p.catch(function(){v.muted=true;var q=v.play();if(q&&q.catch)q.catch(close)});
