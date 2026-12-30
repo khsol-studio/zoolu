@@ -1835,12 +1835,12 @@ function pickGreet(){const L=GREET[S.lang==='ar'?'ar':'en'],d=new Date(),h=d.get
  else{pool=[...(h>=5&&h<12?L.m:h<17&&h>=12?L.a:h>=17&&h<22?L.e:L.n)];if(d.getDay()===5)pool.push(...L.fri);if(d.getDay()===6)pool.push(...L.sat);if(stk>=3)pool.push(...L.stk)}
  let i=Math.floor(Math.random()*pool.length);if(pool.length>1&&pool[i]===S.grLast)i=(i+1)%pool.length;
  S.grLast=pool[i];S.lastOpen=td;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}
- return pool[i].replace('{n}',stk)}
+ return pool[i]}
 function moodToday(){const m=MOODS[hsh(today()+'|'+(AUTH&&AUTH.uid||S.nick||'p'))%MOODS.length];return m[S.lang==='ar'?1:0]}
 function nameHTML(n,st){n=esc(n);if(st==='sc'){const ch=[...n];return '<i>'+ch[0]+'</i>'+ch.slice(1).join('')}return n}
 function renderName(){const n=(S.nick||'').trim(),b=$('hNm'),st=S.nmSt||'sb';
  b.className='hnm '+(n?st:'none');b.innerHTML=n?nameHTML(n,st):esc(t('nmPick'));b.setAttribute('aria-label',t('nmT'));
- if(!GREET_NOW||GREET_NOW.l!==S.lang)GREET_NOW={l:S.lang,t:pickGreet()};$('hGr').textContent=GREET_NOW.t;
+ if(!GREET_NOW||GREET_NOW.l!==S.lang)GREET_NOW={l:S.lang,t:pickGreet()};{let k=0;try{k=liveStreak()}catch(e){}$('hGr').textContent=GREET_NOW.t.replace('{n}',k)}
  $('hMood').innerHTML=esc(t('moodL'))+' <b>'+esc(moodToday())+'</b>'}
 function nameSugs(){const ar=S.lang==='ar'?1:0,P=NSUG.pet[S.piece]||NSUG.pet.cat,o=new Set();let k=Math.floor(Math.random()*1000);
  while(o.size<3){const a=NSUG.adj[k%NSUG.adj.length],p=P[Math.floor(k/7)%P.length];o.add(ar?p[1]+' '+a[1]:a[0]+' '+p[0]);k+=3}return[...o]}
