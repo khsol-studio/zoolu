@@ -1207,8 +1207,8 @@ const xTink=()=>{if(!xmasOn())return;try{bell(2093,0,.35,.05,1.4);bell(2794,.06,
 const xSleigh=()=>{if(!xmasOn())return;try{for(let i=0;i<12;i++)bell(2600+Math.random()*900,.05+i*.075+Math.random()*.02,.16,.03,1.6)}catch(e){}};
 document.addEventListener('pointerdown',()=>{try{if(S.sound||S.music)sOut()}catch(e){}},{once:true,capture:true});
 let openSnd=false;function openCall(){if(openSnd||!S.sound||S.calls===false)return;openSnd=true;let n=0;const go=()=>{try{if(SB[S.piece]&&actx&&actx.state==='running'){aCall();return}if(!SB[S.piece])sfxLoad()}catch(e){}if(++n<16)setTimeout(go,120);else openSnd=false};go()}
-document.addEventListener('pointerdown',()=>setTimeout(openCall,60),{once:true,capture:true});
-setTimeout(()=>{try{if(NATIVE&&S.sound){sOut();setTimeout(()=>{if(actx&&actx.state==='running')openCall()},300)}}catch(e){}},900);
+/* no animal sound when the app opens: the intro plays its music only */
+setTimeout(()=>{try{if(NATIVE&&S.sound)sOut()}catch(e){}},900);
 const sPiece=()=>{xTink();const k=Math.max(0,(G&&G.marks?pieces().length:1)-1);smp('pop',(PFL[S.piece]||1)*Math.pow(2,Math.min(k,9)*2/12))};
 const sWin=()=>{smp('win');xSleigh();const d=SB.win?SB.win.duration:2.4;setTimeout(()=>aCall(),Math.max(600,d*1000-250))};
 const sLose=()=>{smp('lose');setTimeout(()=>aCall(null,true),700)};
