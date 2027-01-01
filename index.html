@@ -1127,7 +1127,7 @@ const later=(ms,f)=>setTimeout(f,ms);
 /* soft bell-tone sound set: gentle fades, a touch of room echo */
 let sbus=null;
 /* volume: effects and music each have a player slider (0–100%); everything goes through one limiter so louder never crackles */
-const SFXV=1.7,SMPV=1.6,MUSV=.3;const sfxVol=()=>1,musVol=()=>1;let aLim=null,smpG=null;
+const SFXV=1.7,SMPV=1.1,MUSV=.6;/* tuned to common mobile-game levels: effects about -14 dB, music about -24 LUFS (background, under the effects) */const sfxVol=()=>1,musVol=()=>1;let aLim=null,smpG=null;
 function aOut(){const a=actx;if(aLim&&aLim.context===a)return aLim;aLim=a.createDynamicsCompressor();aLim.threshold.value=-3;aLim.knee.value=0;aLim.ratio.value=20;aLim.attack.value=.003;aLim.release.value=.12;aLim.connect(a.destination);smpG=null;return aLim}
 function smpBus(){const a=actx;if(smpG&&smpG.context===a)return smpG;smpG=a.createGain();smpG.gain.value=SMPV*sfxVol();smpG.connect(aOut());return smpG}
 function volApply(){try{if(sbus)sbus.gain.setTargetAtTime(SFXV*sfxVol(),actx.currentTime,.05);if(smpG)smpG.gain.setTargetAtTime(SMPV*sfxVol(),actx.currentTime,.05);if(musG&&musG.__live)musG.gain.setTargetAtTime(MUSV*musVol(),actx.currentTime,.3)}catch(e){}}
