@@ -282,6 +282,15 @@ body #boot.xm .bbar i{background:linear-gradient(90deg,#f6d27a,#ffd23f,#fff2c2,#
 .qcn{display:inline-block;background:#f28c34;color:#fff;font-weight:800;font-size:19px;border-radius:999px;padding:4px 20px;box-shadow:0 0 14px light-dark(transparent,rgba(255,140,50,.6))}
 #qcPop .fpGets{margin-top:4px;gap:10px}#qcPop .fpGets span{flex:1;border-radius:999px;font-size:17px;padding:9px 8px;background:light-dark(#f8e7cc,#4a4080);border:2px solid light-dark(#e0c59b,#665aa0)}
 #qcPop .qnx{background:light-dark(#f8e7cc,#3a3259);border:2px solid light-dark(#e0c59b,#5a4c82);border-radius:20px;padding:12px 14px}.qnx b{font-size:18px}.qmini{width:66px;height:66px}
+/* one window family: same width, corners and edge gap everywhere. Cards rise from the bottom; questions and results sit in the middle */
+.ov:not(#qs){padding-left:10px!important;padding-right:10px!important}#qmPop .qmw{border-radius:28px!important}#fpass .btn.main,#cardPop .btn.main,#zmPop .btn.main{margin-top:12px!important}#updPop>.card{padding-top:30px!important}
+.ov:not(#qs):not(#qmPop)>:first-child{width:min(100%,480px)!important;max-width:none!important;border-radius:28px!important;margin-left:auto!important;margin-right:auto!important}
+#cardPop,#zmPop,#bbPop,#updPop{place-items:end center;padding:10px 10px calc(14px + var(--sab,0px))}
+#cardPop>.fpw,#zmPop>.fpw,#bbPop>.bbw,#updPop>.card{position:relative;margin-top:0!important;margin-bottom:0!important;padding:26px 18px 18px!important;max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 64px)!important}
+#cardPop.on>*,#zmPop.on>*,#bbPop.on>*,#updPop.on>*{animation:drUp .34s cubic-bezier(.2,.9,.3,1)}
+#cardPop>.fpw::before,#zmPop>.fpw::before,#bbPop>.bbw::before,#updPop>.card::before{content:"";position:absolute;z-index:3;top:9px;left:50%;width:54px;height:6px;margin-left:-27px;border-radius:9px;background:color-mix(in srgb,var(--ink) 34%,transparent);pointer-events:none}
+#cardPop[data-m=c]>.fpw::before,#zmPop[data-m=c]>.fpw::before,#updPop:has(#updNo[hidden])>.card::before{display:none}
+@media (prefers-reduced-motion:reduce){#cardPop.on>*,#zmPop.on>*,#bbPop.on>*,#updPop.on>*{animation:none}}
 </style>
 <style>
 /* VOICE cozy, playful puzzle game with a cheeky narrator
