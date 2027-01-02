@@ -1879,7 +1879,7 @@ function qmHTML(){const lv=S.lv||1,c=qIdx(lv),W=1050,ar=S.lang==='ar',dk=getComp
   if(i===6){const x=Cx+e(6)*(A+50),y=(c===6?yc-92:yy[6])+2;if(c===6||true)mk+=`<g class="${c===6?'qglo':'qglo2'}">${gem(x,y,70,37,'gold')}</g>`+img('crown',x,y+6,122)+tx(x,y+38,46,'∞','#8a4a10')+spark(x+e(6)*85,y-128,20)+spark(x-e(6)*82,y-52,13)+spark(x+e(6)*78,y-42,12)}
   else{const[x,y]=mid(i);mk+=`<g class="${i<c?'':k==='cu'?'qglo':''}">${gem(x,y,66,35,k==='lk'?'lock':'gold')}</g>`+img(k==='lk'?'cupL':'cupG',x,y-4,126)+tx(x,y+33,36,String(qb),k==='lk'?(dk?'#d9d0f2':'#5e4c34'):'#8a4a10')+(k==='lk'?'':spark(x-56,y-2,11)+spark(x+56,y-2,11))}
   if(k==='dn')mk+=chk(Cx,yy[i],1);
-  if(k!=='cu'){const t=qName(i)+' · '+n+'×'+n+' · '+qRange(i),x=k==='lk'?Cx-e(i)*(i===6?64:i===c+1?78:20):Cx+(i>0?e(i)*26:60)*(i>0?1:1),y=k==='lk'?yy[i]-58:yy[i]+92,s=Math.min(i===c+1?33:37,1210/t.length),w=t.length*s*(ar?.38:.44);
+  if(k!=='cu'){const t=qName(i)+' · '+n+'×'+n+' · '+qRange(i),x=k==='lk'?Cx-e(i)*(i===6?64:i===c+1?(ar?-10:-26):20):Cx+(i>0?e(i)*26:60)*(i>0?1:1),y=k==='lk'?yy[i]-58:yy[i]+92,s=Math.min(i===c+1?(ar?30:33):37,1210/t.length),w=t.length*s*(ar?.38:.44);
    lb+=tx(x+(k==='lk'?(ar?-18:18):0),y,f(s),t,col(k),k==='lk'?' data-lk="1"':'');
    if(k==='lk'){const X=mX(x)+(ar?1:-1)*(w/2+4);lb+=`<g transform="translate(${f(X)} ${f(y-12)})" fill="${col('lk')}"><rect x="-13" y="-6" width="26" height="21" rx="5"/><path d="M-8-5V-11A8 8 0 0 1 8-11V-5" fill="none" stroke="${col('lk')}" stroke-width="5"/></g>`}}}
  /* current quest */
