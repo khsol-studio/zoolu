@@ -284,13 +284,16 @@ body #boot.xm .bbar i{background:linear-gradient(90deg,#f6d27a,#ffd23f,#fff2c2,#
 #qcPop .qnx{background:light-dark(#f8e7cc,#3a3259);border:2px solid light-dark(#e0c59b,#5a4c82);border-radius:20px;padding:12px 14px}.qnx b{font-size:18px}.qmini{width:66px;height:66px}
 /* one window family: same width, corners and edge gap everywhere. Cards rise from the bottom; questions and results sit in the middle */
 .ov:not(#qs){padding-left:10px!important;padding-right:10px!important}#qmPop .qmw{border-radius:28px!important}#fpass .btn.main,#cardPop .btn.main,#zmPop .btn.main{margin-top:12px!important}#updPop>.card{padding-top:30px!important}
-.ov:not(#qs):not(#qmPop)>:first-child{width:min(100%,480px)!important;max-width:none!important;border-radius:28px!important;margin-left:auto!important;margin-right:auto!important}
+.ov:not(#qs):not(#qmPop)>:first-child{width:min(calc(100% - 8px),340px)!important;max-width:none!important;border-radius:28px!important;margin-left:auto!important;margin-right:auto!important}
 #cardPop,#zmPop,#bbPop,#updPop{place-items:end center;padding:10px 10px calc(14px + var(--sab,0px))}
 #cardPop>.fpw,#zmPop>.fpw,#bbPop>.bbw,#updPop>.card{position:relative;margin-top:0!important;margin-bottom:0!important;padding:26px 18px 18px!important;max-height:calc(100dvh - var(--sat,0px) - var(--sab,0px) - 64px)!important}
 #cardPop.on>*,#zmPop.on>*,#bbPop.on>*,#updPop.on>*{animation:drUp .34s cubic-bezier(.2,.9,.3,1)}
 #cardPop>.fpw::before,#zmPop>.fpw::before,#bbPop>.bbw::before,#updPop>.card::before{content:"";position:absolute;z-index:3;top:9px;left:50%;width:54px;height:6px;margin-left:-27px;border-radius:9px;background:color-mix(in srgb,var(--ink) 34%,transparent);pointer-events:none}
 #cardPop[data-m=c]>.fpw::before,#zmPop[data-m=c]>.fpw::before,#updPop:has(#updNo[hidden])>.card::before{display:none}
 @media (prefers-reduced-motion:reduce){#cardPop.on>*,#zmPop.on>*,#bbPop.on>*,#updPop.on>*{animation:none}}
+/* slim cards float a little higher from the bottom edge */
+#cardPop,#zmPop,#bbPop,#updPop,#frDlg,#help,#codeDlg,#nmDlg,#gPick,#gDlg,#privDlg,#ntPop,#rcPop,#fpass{padding-bottom:calc(24px + var(--sab,0px))!important}
+#home{overflow:hidden;overscroll-behavior:none}#home.hsc,#home.qopen{overflow-y:auto}#home .menu{padding-bottom:6px}#home.tight4 h1{display:none}
 </style>
 <style>
 /* VOICE cozy, playful puzzle game with a cheeky narrator
@@ -1357,7 +1360,11 @@ function renderHome(){try{qSign();qHint()}catch(e){}$('bBomb').hidden=true;setTi
 function fitHome(){const h=$('home');if(!h||!h.classList.contains('on')||h.classList.contains('qopen'))return;const hm=h.querySelector('.hmain'),m=$('mini');if(!hm||!m)return;h.classList.remove('tight','tight2','tight3');
  const free=()=>{const cs=getComputedStyle(hm),gap=parseFloat(cs.rowGap)||0,kids=[...hm.children].filter(e=>e.offsetParent!==null&&e.id!=='hRace'&&e.id!=='hHeart'&&e.id!=='xLights');let used=parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom)+gap*(kids.length-1);kids.forEach(e=>{if(e!==m)used+=e.offsetHeight});return hm.clientHeight-used-12-6};
  for(const c of['tight','tight2','tight3']){if(free()>=120)break;h.classList.add(c)}
- const sz=Math.round(Math.max(110,Math.min(200,window.innerWidth*0.55,free())));m.style.width=m.style.height=sz+'px';setTimeout(lbPlace,0)}
+ const sz=Math.round(Math.max(110,Math.min(200,window.innerWidth*0.55,free())));m.style.width=m.style.height=sz+'px';
+ /* check the real result: shrink the board a little more, then drop the big title, and only scroll if nothing else helps */
+ h.classList.remove('tight4','hsc');const over=()=>h.scrollHeight-h.clientHeight>1||hm.scrollHeight-hm.clientHeight>1;let z=sz;const down=()=>{while(over()&&z>88){z-=6;m.style.width=m.style.height=z+'px'}};down();if(over()){h.classList.add('tight','tight2','tight3','tight4');down()}if(over())h.classList.add('hsc');h.scrollTop=0;setTimeout(lbPlace,0)}
+/* anything that changes the space (browser bars, name, cards, fonts) fits home again */
+try{let k='',q=0;new ResizeObserver(()=>{const h=$('home');if(!h.classList.contains('on'))return;const n=h.clientWidth+'x'+h.clientHeight+'/'+(h.querySelector('.hname')||h).offsetHeight+'/'+(h.querySelector('.menu')||h).offsetHeight;if(n===k)return;k=n;cancelAnimationFrame(q);q=requestAnimationFrame(fitHome)}).observe($('home'));}catch(e){}
 try{document.fonts.ready.then(()=>fitHome())}catch(e){}
 window.addEventListener('resize',()=>{clearTimeout(window.__fh);window.__fh=setTimeout(fitHome,150)});
 const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
